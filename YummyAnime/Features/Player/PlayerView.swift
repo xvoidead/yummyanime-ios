@@ -353,76 +353,8 @@ struct PlayerView: View {
                             .lineLimit(1)
                     }
 
-                    Spacer(minLength: 8)
+                    Spacer(minLength: 12)
 
-                    HStack(spacing: 5) {
-                        compactSeekButton(label: "-10", systemImage: "gobackward.10") {
-                            seekBy(-10)
-                        }
-                        compactSeekButton(label: "+10", systemImage: "goforward.10") {
-                            seekBy(10)
-                        }
-                        compactSeekButton(label: "+85с", systemImage: "forward.end.fill", accented: true) {
-                            seekBy(85)
-                        }
-                    }
-
-                    if let prev = previousVideo {
-                        Button {
-                            selectVideo(prev.videoID)
-                        } label: {
-                            Image(systemName: "backward.end.fill")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(Theme.textPrimary)
-                                .frame(width: 34, height: 34)
-                                .background(.ultraThinMaterial, in: Circle())
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    if let next = nextVideo {
-                        Button {
-                            selectVideo(next.videoID)
-                        } label: {
-                            Image(systemName: "forward.end.fill")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(Theme.textPrimary)
-                                .frame(width: 34, height: 34)
-                                .background(.ultraThinMaterial, in: Circle())
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    Button {
-                        showEpisodeSheet = true
-                    } label: {
-                        HStack(spacing: 5) {
-                            Image(systemName: "list.bullet.rectangle")
-                                .font(.system(size: 12, weight: .semibold))
-                            Text("Серии")
-                                .font(.app(11, weight: .semibold))
-                        }
-                        .foregroundStyle(Theme.textPrimary)
-                        .padding(.horizontal, 10)
-                        .frame(height: 34)
-                        .background(.ultraThinMaterial, in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-
-                    if !alternativeEpisodeVideos.isEmpty {
-                        Button {
-                            switchToAlternativePlayer()
-                        } label: {
-                            Image(systemName: "arrow.triangle.2.circlepath")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundStyle(Theme.textPrimary)
-                                .frame(width: 34, height: 34)
-                                .background(.ultraThinMaterial, in: Circle())
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    sleepTimerMenu
                     moreActionsMenu
 
                     Button {
@@ -431,16 +363,16 @@ struct PlayerView: View {
                         Image(systemName: "chevron.up")
                             .font(.system(size: 11, weight: .bold))
                             .foregroundStyle(Theme.textSecondary)
-                            .frame(width: 32, height: 34)
-                            .background(.ultraThinMaterial, in: Circle())
+                            .frame(width: 40, height: 40)
+                            .background(Theme.surfaceRaised, in: Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Скрыть панель")
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(.ultraThinMaterial, in: Capsule())
-                .overlay(Capsule().stroke(Color.white.opacity(0.14), lineWidth: 1))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 8)
+                .background(Color.black.opacity(0.82), in: Capsule())
+                .overlay(Capsule().stroke(Theme.strokeStrong, lineWidth: 1))
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .simultaneousGesture(collapseGesture)
             } else {
