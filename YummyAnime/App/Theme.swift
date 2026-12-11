@@ -5,14 +5,14 @@ import UIKit
 /// деликатные полупрозрачные контуры и фирменный красный yummyani.me (#FF6666).
 enum Theme {
     static let background = Color(hex: 0x000000)
-    static let backgroundElevated = Color(hex: 0x09090A)
-    static let surface = Color(hex: 0x101012)
-    static let surfaceRaised = Color(hex: 0x18181B)
-    static let surfaceElevated = Color(hex: 0x222226)
+    static let backgroundElevated = Color(hex: 0x0B090B)
+    static let surface = Color(hex: 0x141114)
+    static let surfaceRaised = Color(hex: 0x1D191E)
+    static let surfaceElevated = Color(hex: 0x292329)
 
     static let textPrimary = Color(hex: 0xF7F5F5)
-    static let textSecondary = Color(hex: 0xB6B2B4)
-    static let textTertiary = Color(hex: 0x858084)
+    static let textSecondary = Color(hex: 0xC2BBC0)
+    static let textTertiary = Color(hex: 0x918991)
 
     /// Фирменный красный сайта: главные кнопки, активные вкладки и акценты.
     static let brand = Color(hex: 0xFF6666)
@@ -28,14 +28,14 @@ enum Theme {
     static let stroke = Color.white.opacity(0.06)
     static let strokeStrong = Color.white.opacity(0.12)
 
-    static let cornerRadius: CGFloat = 16
-    static let cardRadius: CGFloat = 18
-    static let posterRadius: CGFloat = 15
-    static let contentPadding: CGFloat = 20
+    static let cornerRadius: CGFloat = 18
+    static let cardRadius: CGFloat = 20
+    static let posterRadius: CGFloat = 16
+    static let contentPadding: CGFloat = 22
     static let tabBarClearance: CGFloat = 104
 
     static let accentGradient = LinearGradient(
-        colors: [Color(hex: 0xFF7278), Color(hex: 0xF04F5B)],
+        colors: [Color(hex: 0xFF7778), Color(hex: 0xF34E5C)],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
@@ -147,22 +147,11 @@ extension View {
     func glassCard(cornerRadius: CGFloat = Theme.cardRadius) -> some View {
         background(
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .fill(Color.black.opacity(0.45))
-                )
+                .fill(Theme.surfaceRaised)
         )
         .overlay(
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .stroke(
-                    LinearGradient(
-                        colors: [Color.white.opacity(0.18), Color.white.opacity(0.05)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    ),
-                    lineWidth: 1
-                )
+                .stroke(Theme.strokeStrong, lineWidth: 1)
         )
     }
 

@@ -81,7 +81,7 @@ struct ScheduleView: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .fill(
                         isSelected
-                            ? Theme.accentGradient
+                            ? LinearGradient(colors: [Theme.brand, Theme.accentSecondary], startPoint: .top, endPoint: .bottom)
                             : LinearGradient(colors: [Theme.surface, Theme.surface], startPoint: .top, endPoint: .bottom)
                     )
             )
@@ -89,7 +89,7 @@ struct ScheduleView: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .stroke(isSelected ? Color.white.opacity(0.22) : Theme.stroke, lineWidth: 1)
             )
-            .shadow(color: isSelected ? Theme.brand.opacity(0.32) : Color.clear, radius: 12, y: 4)
+            .shadow(color: isSelected ? Theme.brand.opacity(0.18) : Color.clear, radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(Formatters.weekday(date)), \(Formatters.dayMonth(date))")

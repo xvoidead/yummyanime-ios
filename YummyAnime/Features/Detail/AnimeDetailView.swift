@@ -160,100 +160,57 @@ struct AnimeDetailView: View {
     // MARK: - Hero
 
     private var hero: some View {
-        ZStack(alignment: .bottom) {
+        HStack(alignment: .center, spacing: 18) {
             RemoteImage(url: anime.poster?.largeURL) { extracted in
-                withAnimation(.easeInOut(duration: 0.45)) {
+                withAnimation(.easeInOut(duration: 0.35)) {
                     ambientColor = extracted
                 }
             }
-            .frame(height: 456)
-            .blur(radius: 34)
-            .scaleEffect(1.28)
-            .overlay(Color.black.opacity(0.38))
+            .frame(width: 132, height: 198)
+            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.strokeStrong, lineWidth: 1))
 
-            LinearGradient(
-                stops: [
-                    .init(color: Color.black.opacity(0.50), location: 0.0),
-                    .init(color: ambientColor.opacity(0.18), location: 0.34),
-                    .init(color: Theme.background.opacity(0.58), location: 0.64),
-                    .init(color: Theme.background.opacity(0.94), location: 0.88),
-                    .init(color: Theme.background, location: 1.0)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-
-            HStack(alignment: .bottom, spacing: 16) {
-                RemoteImage(url: anime.poster?.largeURL)
-                    .frame(width: 118, height: 176)
-                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 14, style: .continuous)
-                            .stroke(Color.white.opacity(0.20), lineWidth: 1)
-                    )
-                    .shadow(color: ambientColor.opacity(0.45), radius: 22, y: 10)
-
-                VStack(alignment: .leading, spacing: 7) {
-                    if let status = anime.statusText, let alias = anime.animeStatus?.alias {
-                        Text(alias == "ongoing" ? "Онгоинг" : status)
-                            .font(.app(10.5, weight: .bold))
-                            .foregroundStyle(alias == "ongoing" ? Color.white : Theme.textPrimary)
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 4)
-                            .background(
-                                Capsule()
-                                    .fill(alias == "ongoing" ? Theme.brand : Color.white.opacity(0.14))
-                            )
-                    }
-
-                    Text(anime.title)
-                        .font(.app(24, weight: .heavy))
-                        .foregroundStyle(Theme.textPrimary)
-                        .lineLimit(4)
-                        .multilineTextAlignment(.leading)
-                        .shadow(color: .black.opacity(0.35), radius: 10, y: 3)
-
-                    if let original = anime.originalTitle {
-                        Text(original)
-                            .font(.app(11, weight: .medium))
-                            .foregroundStyle(Theme.textSecondary)
-                            .lineLimit(1)
-                    }
-
-                    if !metaLine.isEmpty {
-                        Text(metaLine)
-                            .font(.app(11, weight: .semibold))
-                            .foregroundStyle(Theme.textSecondary)
-                            .lineLimit(1)
-                    }
-
-                    if let rating = anime.ratingText {
-                        HStack(spacing: 5) {
-                            Image(systemName: "star.fill")
-                                .font(.system(size: 10, weight: .bold))
-                                .foregroundStyle(Theme.gold)
-                            Text(rating)
-                                .font(.app(13, weight: .bold))
-                                .foregroundStyle(Theme.textPrimary)
-
-                            if let counters = anime.rating?.counters, counters > 0 {
-                                Text("\(Formatters.groupedNumber(counters)) оценок")
-                                    .font(.app(10, weight: .medium))
-                                    .foregroundStyle(Theme.textTertiary)
-                            }
-                        }
-                    }
+            VStack(alignment: .leading, spacing: 9) {
+                if let status = anime.statusText, let alias = anime.animeStatus?.alias {
+                    Label(alias == "ongoing" ? "Онгоинг" : status, systemImage: "circle.fill")
+                        .font(.app(10, weight: .bold))
+                        .foregroundStyle(alias == "ongoing" ? Theme.brand : Theme.textSecondary)
                 }
-                .padding(.bottom, 2)
 
-                Spacer(minLength: 0)
+                Text(anime.title)
+                    .font(.app(22, weight: .heavy))
+                    .foregroundStyle(Theme.textPrimary)
+                    .lineLimit(4)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                if let original = anime.originalTitle {
+                    Text(original)
+                        .font(.app(11, weight: .medium))
+                        .foregroundStyle(Theme.textTertiary)
+                        .lineLimit(2)
+                }
+
+                if !metaLine.isEmpty {
+                    Text(metaLine)
+                        .font(.app(11, weight: .semibold))
+                        .foregroundStyle(Theme.textSecondary)
+                        .lineLimit(2)
+                }
+
+                if let rating = anime.ratingText {
+                    Label(rating, systemImage: "star.fill")
+                        .font(.app(13, weight: .bold))
+                        .foregroundStyle(Theme.gold)
+                }
             }
-            .padding(.horizontal, Theme.contentPadding)
-            .padding(.bottom, 16)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .frame(height: 456)
-        .frame(maxWidth: .infinity)
-        .clipped()
+        .padding(Theme.contentPadding)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
+        .padding(.horizontal, Theme.contentPadding)
+        .padding(.top, 12)
     }
 
     private var metaLine: String {

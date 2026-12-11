@@ -14,11 +14,11 @@ Make the YummyAnime catalog feel like a polished, native companion to yummyani.m
 
 ## Screen hierarchy
 
-- Home: fixed brand header and search, one large featured title, continue watching when available, then compact discovery shelves.
+- Home: fixed brand header and search, a compact poster-led featured card, continue watching when available, then compact discovery shelves.
 - Catalog: keep search and filters easy to reach; switch between grid and list; preserve query, filters, and recent searches across loading and errors.
 - Schedule: make the date selector and release time clear. Schedule entries have no age value, so fetch full metadata before showing episodes or playback.
-- Details: lead with poster and title, show synopsis and facts before episode selection, group sources by dubbing, and keep secondary players easy to compare.
-- Player: minimize app chrome during playback; keep close, episode context, source selection, and resume controls accessible.
+- Details: use a clear poster and metadata panel, show synopsis and facts before episode selection, group sources by dubbing, and keep secondary players easy to compare.
+- Player: minimize app chrome during playback; keep close, episode context, source selection, and resume controls accessible. Use solid high contrast controls with generous touch areas and restrained artwork tint.
 - Library: distinguish favorites, lists, and continue watching with consistent poster cards and progress indicators.
 
 ## Interaction and accessibility

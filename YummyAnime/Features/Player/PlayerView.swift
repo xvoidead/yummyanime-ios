@@ -210,16 +210,13 @@ struct PlayerView: View {
                 .ignoresSafeArea()
 
             if !isCompactHeight {
-                RadialGradient(
-                    colors: [
-                        ambientColor.opacity(isTheaterMode ? 0.16 : 0.28),
-                        ambientColor.opacity(0.06),
-                        Color.clear
-                    ],
-                    center: .top,
-                    startRadius: 10,
-                    endRadius: 420
+                LinearGradient(
+                    colors: [ambientColor.opacity(isTheaterMode ? 0.10 : 0.17), Color.clear],
+                    startPoint: .top,
+                    endPoint: .bottom
                 )
+                .frame(height: isTheaterMode ? 120 : 250)
+                .frame(maxHeight: .infinity, alignment: .top)
                 .ignoresSafeArea()
             }
         }
@@ -235,9 +232,9 @@ struct PlayerView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
-                    .frame(width: 36, height: 36)
-                    .background(.ultraThinMaterial, in: Circle())
-                    .overlay(Circle().stroke(Color.white.opacity(0.12), lineWidth: 1))
+                    .frame(width: 44, height: 44)
+                    .background(Theme.surfaceRaised, in: Circle())
+                    .overlay(Circle().stroke(Theme.strokeStrong, lineWidth: 1))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Закрыть плеер")
@@ -248,9 +245,9 @@ struct PlayerView: View {
                 Image(systemName: "rectangle.compress.vertical")
                     .font(.system(size: 13, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
-                    .frame(width: 36, height: 36)
-                    .background(.ultraThinMaterial, in: Circle())
-                    .overlay(Circle().stroke(Color.white.opacity(0.12), lineWidth: 1))
+                    .frame(width: 44, height: 44)
+                    .background(Theme.surfaceRaised, in: Circle())
+                    .overlay(Circle().stroke(Theme.strokeStrong, lineWidth: 1))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Свернуть в мини-плеер")
@@ -1002,9 +999,9 @@ struct PlayerView: View {
                 }
                 .foregroundStyle(previousVideo == nil ? Theme.textTertiary : Theme.textPrimary)
                 .padding(.horizontal, 11)
-                .frame(height: 34)
-                .background(.ultraThinMaterial, in: Capsule())
-                .overlay(Capsule().stroke(Color.white.opacity(0.10), lineWidth: 1))
+                .frame(height: 40)
+                .background(Theme.surfaceRaised, in: Capsule())
+                .overlay(Capsule().stroke(Theme.strokeStrong, lineWidth: 1))
             }
             .buttonStyle(.plain)
             .disabled(previousVideo == nil)
@@ -1044,12 +1041,12 @@ struct PlayerView: View {
                 }
                 .foregroundStyle(nextVideo == nil ? Theme.textTertiary : Color.white)
                 .padding(.horizontal, 11)
-                .frame(height: 34)
+                .frame(height: 40)
                 .background(
                     Capsule()
-                        .fill(nextVideo == nil ? AnyShapeStyle(Material.ultraThinMaterial) : AnyShapeStyle(Theme.brand))
+                        .fill(nextVideo == nil ? AnyShapeStyle(Theme.surfaceRaised) : AnyShapeStyle(Theme.brand))
                 )
-                .overlay(Capsule().stroke(Color.white.opacity(0.12), lineWidth: 1))
+                .overlay(Capsule().stroke(Theme.strokeStrong, lineWidth: 1))
             }
             .buttonStyle(.plain)
             .disabled(nextVideo == nil)
@@ -1107,10 +1104,10 @@ struct PlayerView: View {
             }
             .foregroundStyle(accented ? Theme.brand : Theme.textPrimary)
             .padding(.horizontal, 11)
-            .frame(height: 32)
+            .frame(height: 40)
             .background(
                 Capsule()
-                    .fill(accented ? AnyShapeStyle(Theme.brand.opacity(0.16)) : AnyShapeStyle(Material.ultraThinMaterial))
+                    .fill(accented ? AnyShapeStyle(Theme.brand.opacity(0.16)) : AnyShapeStyle(Theme.surfaceRaised))
             )
             .overlay(
                 Capsule()

@@ -228,13 +228,13 @@ struct AnimePosterCard: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(anime.title)
-                    .font(.app(12, weight: .semibold))
+                    .font(.app(13, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit2Fixed()
 
                 if !anime.listSubtitle.isEmpty {
                     Text(anime.listSubtitle)
-                        .font(.app(10.5, weight: .regular))
+                    .font(.app(11, weight: .medium))
                         .foregroundStyle(Theme.textTertiary)
                         .lineLimit(1)
                 }
