@@ -602,11 +602,9 @@ struct PlayerView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: isCompactHeight ? .infinity : nil)
-        // Full-screen playback must use the entire available width. A fixed
-        // 430 pt cap letterboxed the web player on landscape devices whose
-        // vertical size class was reported as regular by the presentation.
+        // Keep the stage edge-to-edge in full-screen playback.
         .frame(maxWidth: .infinity)
-        .aspectRatio(stageAspectRatio, contentMode: .fit)
+        .modifier(OptionalStageAspectRatio(aspectRatio: stageAspectRatio))
         .clipShape(RoundedRectangle(cornerRadius: isFullStage ? 0 : 16, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: isFullStage ? 0 : 16, style: .continuous)
@@ -1607,6 +1605,22 @@ struct PlayerView: View {
 
     private func deactivateAudio() {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+}
+
+private struct OptionalStageAspectRatio: ViewModifier {
+    let aspectRatio: CGFloat?
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if let aspectRatio {
+            content.aspectRatio(aspectRatio, contentMode: .fit)
+        } else {
+            // Passing nil to SwiftUI's aspectRatio modifier preserves the
+            // representable's intrinsic ratio (1:1 for WKWebView here).
+            // In landscape, let the stage take the full size proposed by its parent.
+            content
+        }
     }
 }
 
