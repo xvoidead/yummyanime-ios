@@ -9,7 +9,7 @@ struct HeroCard: View {
                 if let image = phase.image {
                     image.resizable().scaledToFill()
                 } else {
-                    Rectangle().fill(MoriStyle.surfaceRaised)
+                    Rectangle().fill(YummyAnimeStyle.surfaceRaised)
                         .overlay(alignment: .topTrailing) {
                             Image(systemName: "sparkles")
                                 .font(.system(size: 24, weight: .light))
@@ -32,7 +32,7 @@ struct HeroCard: View {
                 Text("ПОПУЛЯРНОЕ")
                     .font(.caption2.weight(.bold))
                     .tracking(1.4)
-                    .foregroundStyle(MoriStyle.coral)
+                    .foregroundStyle(YummyAnimeStyle.brandRed)
                 Text(anime.displayTitle)
                     .font(.system(.title, design: .rounded).weight(.heavy))
                     .tracking(-0.7)
@@ -41,7 +41,7 @@ struct HeroCard: View {
                 HStack(spacing: 8) {
                     if anime.ratingValue > 0 {
                         Label(String(format: "%.1f", anime.ratingValue), systemImage: "star.fill")
-                            .foregroundStyle(MoriStyle.lime)
+                            .foregroundStyle(YummyAnimeStyle.lime)
                     }
                     if let year = anime.year { Text(String(year)) }
                     if let age = anime.minAge?.title { Text(age) }
@@ -56,7 +56,7 @@ struct HeroCard: View {
                 .foregroundStyle(.black)
                 .padding(.horizontal, 15)
                 .padding(.vertical, 11)
-                .background(MoriStyle.coral, in: RoundedRectangle(cornerRadius: 13))
+                .background(YummyAnimeStyle.brandRed, in: RoundedRectangle(cornerRadius: 13))
                 .padding(.top, 2)
             }
             .padding(20)

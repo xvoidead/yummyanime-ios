@@ -1,8 +1,8 @@
 import SwiftUI
 
-struct MoriRootView: View {
+struct YummyAnimeRootView: View {
     @EnvironmentObject private var library: LibraryStore
-    @State private var selectedTab: MoriTab = .home
+    @State private var selectedTab: YummyAnimeTab = .home
     @State private var anime: [Anime] = []
     @State private var isCatalogLoading = true
     @State private var catalogError: String?
@@ -13,7 +13,7 @@ struct MoriRootView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             NavigationStack {
-                MoriHomeScreen(
+                YummyAnimeHomeScreen(
                     anime: safeAnime,
                     isLoading: isCatalogLoading,
                     errorMessage: catalogError,
@@ -23,10 +23,10 @@ struct MoriRootView: View {
                 )
             }
             .tabItem { Label("Главная", systemImage: "house.fill") }
-            .tag(MoriTab.home)
+            .tag(YummyAnimeTab.home)
 
             NavigationStack {
-                MoriCatalogScreen(
+                YummyAnimeCatalogScreen(
                     popularAnime: safeAnime,
                     isPopularLoading: isCatalogLoading,
                     popularError: catalogError,
@@ -35,19 +35,19 @@ struct MoriRootView: View {
                 )
             }
             .tabItem { Label("Каталог", systemImage: "square.grid.2x2.fill") }
-            .tag(MoriTab.catalog)
+            .tag(YummyAnimeTab.catalog)
 
             NavigationStack {
-                MoriScheduleScreen { selectedAnime = $0 }
+                YummyAnimeScheduleScreen { selectedAnime = $0 }
             }
             .tabItem { Label("Расписание", systemImage: "calendar") }
-            .tag(MoriTab.schedule)
+            .tag(YummyAnimeTab.schedule)
 
-            NavigationStack { MoriLibraryScreen { selectedAnime = $0 } }
+            NavigationStack { YummyAnimeLibraryScreen { selectedAnime = $0 } }
                 .tabItem { Label("Моё", systemImage: "heart.fill") }
-                .tag(MoriTab.library)
+                .tag(YummyAnimeTab.library)
         }
-        .tint(MoriStyle.coral)
+        .tint(YummyAnimeStyle.brandRed)
         .task { await loadCatalog() }
         .sheet(item: $selectedAnime) { item in
             AnimeDetailView(anime: item)

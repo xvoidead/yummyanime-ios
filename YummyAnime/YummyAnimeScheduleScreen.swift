@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct MoriScheduleScreen: View {
+struct YummyAnimeScheduleScreen: View {
     let onSelect: (Anime) -> Void
 
     @State private var scheduleItems: [ScheduledAnime] = []
@@ -23,10 +23,10 @@ struct MoriScheduleScreen: View {
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
                     .tracking(-0.7)
                 Text("Выходящие серии")
-                    .font(.subheadline).foregroundStyle(MoriStyle.muted)
+                    .font(.subheadline).foregroundStyle(YummyAnimeStyle.muted)
 
                 if isLoading && scheduleItems.isEmpty {
-                    ProgressView().tint(MoriStyle.coral)
+                    ProgressView().tint(YummyAnimeStyle.brandRed)
                         .frame(maxWidth: .infinity).padding(.top, 36)
                 } else if let errorMessage, scheduleItems.isEmpty {
                     RetryStateView(
@@ -61,7 +61,7 @@ struct MoriScheduleScreen: View {
                     }
                     if let errorMessage {
                         Text("Не удалось обновить расписание.")
-                            .font(.footnote).foregroundStyle(MoriStyle.muted)
+                            .font(.footnote).foregroundStyle(YummyAnimeStyle.muted)
                             .accessibilityHint(errorMessage)
                     }
                 }
@@ -72,7 +72,7 @@ struct MoriScheduleScreen: View {
         }
         .scrollIndicators(.hidden)
         .refreshable { await loadSchedule() }
-        .background(MoriStyle.background.ignoresSafeArea())
+        .background(YummyAnimeStyle.background.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .task { if scheduleItems.isEmpty { await loadSchedule() } }
     }

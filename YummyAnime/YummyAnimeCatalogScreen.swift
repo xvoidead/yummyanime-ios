@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct MoriCatalogScreen: View {
+struct YummyAnimeCatalogScreen: View {
     let popularAnime: [Anime]
     let isPopularLoading: Bool
     let popularError: String?
@@ -26,7 +26,7 @@ struct MoriCatalogScreen: View {
                     .tracking(-0.7)
 
                 HStack(spacing: 11) {
-                    Image(systemName: "magnifyingglass").foregroundStyle(MoriStyle.muted)
+                    Image(systemName: "magnifyingglass").foregroundStyle(YummyAnimeStyle.muted)
                     TextField("Название аниме", text: $searchText)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
@@ -36,7 +36,7 @@ struct MoriCatalogScreen: View {
                     if !searchText.isEmpty {
                         Button { searchText = "" } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(MoriStyle.muted)
+                                .foregroundStyle(YummyAnimeStyle.muted)
                                 .frame(width: 44, height: 44)
                         }
                         .buttonStyle(.plain)
@@ -46,7 +46,7 @@ struct MoriCatalogScreen: View {
                 .padding(.leading, 14)
                 .padding(.trailing, 5)
                 .frame(minHeight: 50)
-                .background(MoriStyle.surface, in: RoundedRectangle(cornerRadius: 15))
+                .background(YummyAnimeStyle.surface, in: RoundedRectangle(cornerRadius: 15))
 
                 if isSearching && !query.isEmpty {
                     PosterGridPlaceholder(columns: columns)
@@ -93,7 +93,7 @@ struct MoriCatalogScreen: View {
             if query.isEmpty { await onRefresh() }
             else { retryID += 1 }
         }
-        .background(MoriStyle.background.ignoresSafeArea())
+        .background(YummyAnimeStyle.background.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .task(id: taskID) { await searchCatalog() }
     }

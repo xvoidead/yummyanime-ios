@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct MoriLibraryScreen: View {
+struct YummyAnimeLibraryScreen: View {
     @EnvironmentObject private var library: LibraryStore
     let onSelect: (Anime) -> Void
 
@@ -14,7 +14,7 @@ struct MoriLibraryScreen: View {
                     .font(.system(.largeTitle, design: .rounded).weight(.bold))
                     .tracking(-0.7)
                 Text("Сохранено на этом устройстве")
-                    .font(.subheadline).foregroundStyle(MoriStyle.muted)
+                    .font(.subheadline).foregroundStyle(YummyAnimeStyle.muted)
 
                 if safeFavorites.isEmpty {
                     EmptyStateView(
@@ -34,7 +34,7 @@ struct MoriLibraryScreen: View {
             .padding(.bottom, 28)
         }
         .scrollIndicators(.hidden)
-        .background(MoriStyle.background.ignoresSafeArea())
+        .background(YummyAnimeStyle.background.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 }

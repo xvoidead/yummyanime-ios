@@ -1,5 +1,5 @@
 import Foundation
 
-enum MoriTab: Hashable {
+enum YummyAnimeTab: Hashable {
     case home, catalog, schedule, library
 }

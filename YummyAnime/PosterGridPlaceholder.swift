@@ -7,7 +7,7 @@ struct PosterGridPlaceholder: View {
         LazyVGrid(columns: columns, spacing: 18) {
             ForEach(0..<6, id: \.self) { _ in
                 RoundedRectangle(cornerRadius: 18)
-                    .fill(MoriStyle.surface)
+                    .fill(YummyAnimeStyle.surface)
                     .frame(height: 250)
                     .redacted(reason: .placeholder)
             }

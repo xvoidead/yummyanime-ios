@@ -29,8 +29,8 @@ jobs:
       - name: Build unsigned iOS app
         run: >-
           xcodebuild
-          -project Mori.xcodeproj
-          -scheme Mori
+          -project YummyAnime.xcodeproj
+          -scheme YummyAnime
           -configuration Release
           -sdk iphoneos
           -destination 'generic/platform=iOS'
@@ -42,13 +42,13 @@ jobs:
       - name: Package unsigned IPA
         run: |
           mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/Mori.app Payload/
-          zip -qry Mori-unsigned.ipa Payload
+          cp -R build/Build/Products/Release-iphoneos/YummyAnime.app Payload/
+          zip -qry YummyAnime-unsigned.ipa Payload
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v6
         with:
-          name: Mori-unsigned-ipa
-          path: Mori-unsigned.ipa
+          name: YummyAnime-unsigned-ipa
+          path: YummyAnime-unsigned.ipa
           if-no-files-found: error
           retention-days: 14

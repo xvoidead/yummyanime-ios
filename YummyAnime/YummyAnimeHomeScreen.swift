@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct MoriHomeScreen: View {
+struct YummyAnimeHomeScreen: View {
     let anime: [Anime]
     let isLoading: Bool
     let errorMessage: String?
@@ -13,11 +13,11 @@ struct MoriHomeScreen: View {
             LazyVStack(alignment: .leading, spacing: 24) {
                 HStack(spacing: 10) {
                     ZStack {
-                        RoundedRectangle(cornerRadius: 12).fill(MoriStyle.coral).frame(width: 36, height: 36)
-                        Image(systemName: "sparkle").font(.system(size: 16, weight: .bold)).foregroundStyle(.black)
+                        RoundedRectangle(cornerRadius: 12).fill(YummyAnimeStyle.brandRed).frame(width: 36, height: 36)
+                        Image(systemName: "play.fill").font(.system(size: 13, weight: .black)).foregroundStyle(.white)
                     }
-                    Text("mori")
-                        .font(.system(size: 23, weight: .heavy, design: .rounded))
+                    Text("YummyAnime")
+                        .font(.system(size: 22, weight: .heavy, design: .rounded))
                         .tracking(-0.7)
                     Spacer()
                     Button(action: onOpenCatalog) {
@@ -25,7 +25,7 @@ struct MoriHomeScreen: View {
                             .font(.system(size: 16, weight: .semibold))
                             .foregroundStyle(.white)
                             .frame(width: 44, height: 44)
-                            .background(MoriStyle.surfaceRaised, in: RoundedRectangle(cornerRadius: 14))
+                            .background(YummyAnimeStyle.surfaceRaised, in: RoundedRectangle(cornerRadius: 14))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Открыть поиск")
@@ -57,7 +57,7 @@ struct MoriHomeScreen: View {
                     Spacer()
                     Button("Каталог", action: onOpenCatalog)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(MoriStyle.coral)
+                        .foregroundStyle(YummyAnimeStyle.brandRed)
                 }
 
                 if isLoading && anime.isEmpty {
@@ -78,7 +78,7 @@ struct MoriHomeScreen: View {
                 if let errorMessage, !anime.isEmpty {
                     Text("Не удалось обновить каталог. Показаны последние загруженные тайтлы.")
                         .font(.footnote)
-                        .foregroundStyle(MoriStyle.muted)
+                        .foregroundStyle(YummyAnimeStyle.muted)
                         .accessibilityHint(errorMessage)
                 }
             }
@@ -88,7 +88,7 @@ struct MoriHomeScreen: View {
         }
         .scrollIndicators(.hidden)
         .refreshable { await onRefresh() }
-        .background(MoriStyle.background.ignoresSafeArea())
+        .background(YummyAnimeStyle.background.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
 }

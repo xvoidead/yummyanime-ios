@@ -6,7 +6,7 @@ struct PosterShelfPlaceholder: View {
             HStack(spacing: 14) {
                 ForEach(0..<4, id: \.self) { _ in
                     RoundedRectangle(cornerRadius: 18)
-                        .fill(MoriStyle.surface)
+                        .fill(YummyAnimeStyle.surface)
                         .frame(width: 146, height: 238)
                         .redacted(reason: .placeholder)
                 }

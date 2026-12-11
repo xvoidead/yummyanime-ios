@@ -21,7 +21,7 @@ struct AnimePosterCard: View {
                     if !anime.genreNames.isEmpty {
                         Text(anime.genreNames.prefix(2).joined(separator: " · "))
                             .font(.caption)
-                            .foregroundStyle(MoriStyle.muted)
+                            .foregroundStyle(YummyAnimeStyle.muted)
                             .lineLimit(1)
                     }
                 }
@@ -33,7 +33,7 @@ struct AnimePosterCard: View {
             Button { library.toggle(anime) } label: {
                 Image(systemName: library.contains(anime) ? "heart.fill" : "heart")
                     .font(.system(size: 15, weight: .semibold))
-                    .foregroundStyle(library.contains(anime) ? MoriStyle.coral : .white)
+                    .foregroundStyle(library.contains(anime) ? YummyAnimeStyle.brandRed : .white)
                     .frame(width: 44, height: 44)
                     .background(.black.opacity(0.58), in: Circle())
                     .contentShape(Circle())
@@ -52,7 +52,7 @@ struct AnimePosterCard: View {
                 if let image = phase.image {
                     image.resizable().scaledToFill()
                 } else {
-                    Rectangle().fill(MoriStyle.surfaceRaised)
+                    Rectangle().fill(YummyAnimeStyle.surfaceRaised)
                         .overlay {
                             Image(systemName: "sparkles")
                                 .font(.system(size: 24, weight: .light))
@@ -67,7 +67,7 @@ struct AnimePosterCard: View {
             if anime.ratingValue > 0 {
                 Label(String(format: "%.1f", anime.ratingValue), systemImage: "star.fill")
                     .font(.caption2.weight(.bold))
-                    .foregroundStyle(MoriStyle.lime)
+                    .foregroundStyle(YummyAnimeStyle.lime)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 6)
                     .background(.black.opacity(0.7), in: Capsule())

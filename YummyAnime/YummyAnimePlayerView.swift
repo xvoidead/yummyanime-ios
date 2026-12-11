@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct MoriPlayerView: View {
+struct YummyAnimePlayerView: View {
     @Environment(\.dismiss) private var dismiss
     let url: URL
     let title: String

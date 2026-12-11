@@ -1,4 +1,4 @@
-# Mori для iPhone
+# YummyAnime для iPhone
 
 Нативное SwiftUI-приложение для поиска и просмотра доступных серий аниме с YummyAnime (`yummyani.me`). Использует `api.yani.tv` для каталога, поиска, карточки тайтла, расписания и списка видео. Реальные iframe-ссылки открываются в полноэкранном WKWebView-плеере.
 
@@ -6,21 +6,21 @@
 
 ## Сборка
 
-Для локальной сборки нужны macOS, Xcode 16 или новее и XcodeGen. Из папки `Mori-iOS`:
+Для локальной сборки нужны macOS, Xcode 16 или новее и XcodeGen. Из корня репозитория:
 
 ```sh
 brew install xcodegen
 xcodegen generate
-open Mori.xcodeproj
+open YummyAnime.xcodeproj
 ```
 
-Выбери симулятор iPhone в Xcode и запусти схему `Mori`.
+Выбери симулятор iPhone в Xcode и запусти схему `YummyAnime`.
 
 Если API потребует ключ приложения, укажи `YANI_APPLICATION_TOKEN` в окружении перед сборкой. Клиент передаст значение в `X-Application`; токен не хранится в исходниках.
 
 ## GitHub Actions
 
-Workflow `.github/workflows/ios.yml` запускается на push, pull request в `main`/`master` и вручную через **Actions → Build iOS → Run workflow**. Он генерирует Xcode-проект, собирает unsigned IPA на macOS и загружает его как артефакт `Mori-unsigned-ipa` на 14 дней. Для передачи ключа API добавь GitHub Actions secret `YANI_APPLICATION_TOKEN`. Для установки IPA понадобится подпись Apple ID через Sideloadly или AltStore.
+Workflow `.github/workflows/ios.yml` запускается на push, pull request в `main`/`master` и вручную через **Actions → Build iOS → Run workflow**. Он генерирует Xcode-проект, собирает unsigned IPA на macOS и загружает его как артефакт `YummyAnime-unsigned-ipa` на 14 дней. Для передачи ключа API добавь GitHub Actions secret `YANI_APPLICATION_TOKEN`. Для установки IPA понадобится подпись Apple ID через Sideloadly или AltStore.
 
 ## Известные ограничения
 

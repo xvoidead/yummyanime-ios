@@ -9,7 +9,7 @@ struct AnimeDetailHero: View {
                 if let image = phase.image {
                     image.resizable().scaledToFill()
                 } else {
-                    Rectangle().fill(MoriStyle.surfaceRaised)
+                    Rectangle().fill(YummyAnimeStyle.surfaceRaised)
                         .overlay {
                             Image(systemName: "sparkles")
                                 .font(.system(size: 28, weight: .light))
@@ -22,7 +22,7 @@ struct AnimeDetailHero: View {
             .clipped()
             .accessibilityHidden(true)
 
-            LinearGradient(colors: [.clear, MoriStyle.background.opacity(0.92)], startPoint: .center, endPoint: .bottom)
+            LinearGradient(colors: [.clear, YummyAnimeStyle.background.opacity(0.92)], startPoint: .center, endPoint: .bottom)
             Text(anime.displayTitle)
                 .font(.system(.title, design: .rounded).weight(.heavy))
                 .tracking(-0.6)

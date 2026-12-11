@@ -37,7 +37,7 @@ struct AnimeDetailView: View {
             Group {
                 if isValidating {
                     ProgressView("Проверяем карточку аниме…")
-                        .tint(MoriStyle.coral)
+                        .tint(YummyAnimeStyle.brandRed)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if isAgeRestricted {
                     ContentUnavailableView(
@@ -54,7 +54,7 @@ struct AnimeDetailView: View {
                     .overlay(alignment: .bottom) {
                         Button("Попробовать снова") { Task { await loadDetails() } }
                             .buttonStyle(.borderedProminent)
-                            .tint(MoriStyle.coral)
+                            .tint(YummyAnimeStyle.brandRed)
                             .padding(.bottom, 40)
                     }
                 } else if let details {
@@ -69,7 +69,7 @@ struct AnimeDetailView: View {
                     )
                 }
             }
-            .background(MoriStyle.background.ignoresSafeArea())
+            .background(YummyAnimeStyle.background.ignoresSafeArea())
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Закрыть", systemImage: "xmark") { dismiss() }
@@ -80,19 +80,19 @@ struct AnimeDetailView: View {
                     ToolbarItem(placement: .primaryAction) {
                         Button { library.toggle(currentAnime) } label: {
                             Image(systemName: library.contains(currentAnime) ? "heart.fill" : "heart")
-                                .foregroundStyle(library.contains(currentAnime) ? MoriStyle.coral : .white)
+                                .foregroundStyle(library.contains(currentAnime) ? YummyAnimeStyle.brandRed : .white)
                                 .frame(minWidth: 44, minHeight: 44)
                         }
                         .accessibilityLabel(library.contains(currentAnime) ? "Убрать из избранного" : "Добавить в избранное")
                     }
                 }
             }
-            .toolbarBackground(MoriStyle.background, for: .navigationBar)
+            .toolbarBackground(YummyAnimeStyle.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .task { await loadDetails() }
             .fullScreenCover(item: $selectedVideo) { video in
                 if let url = video.safePlayerURL {
-                    MoriPlayerView(url: url, title: "Серия \(video.episodeLabel)")
+                    YummyAnimePlayerView(url: url, title: "Серия \(video.episodeLabel)")
                 } else {
                     ContentUnavailableView(
                         "Плеер недоступен",

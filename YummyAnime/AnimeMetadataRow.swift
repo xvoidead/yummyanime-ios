@@ -11,10 +11,10 @@ struct AnimeMetadataRow: View {
             Spacer(minLength: 0)
             if anime.ratingValue > 0 {
                 Label(String(format: "%.1f", anime.ratingValue), systemImage: "star.fill")
-                    .foregroundStyle(MoriStyle.lime)
+                    .foregroundStyle(YummyAnimeStyle.lime)
             }
         }
         .font(.caption.weight(.medium))
-        .foregroundStyle(MoriStyle.muted)
+        .foregroundStyle(YummyAnimeStyle.muted)
     }
 }

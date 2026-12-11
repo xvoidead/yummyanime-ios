@@ -9,7 +9,7 @@ struct EmptyStateView: View {
             Text(title).font(.headline)
             Text(subtitle)
                 .font(.subheadline)
-                .foregroundStyle(MoriStyle.muted)
+                .foregroundStyle(YummyAnimeStyle.muted)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)

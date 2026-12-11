@@ -1,4 +1,4 @@
-# Mori iOS
+# YummyAnime iOS
 
 ## Product goal
 

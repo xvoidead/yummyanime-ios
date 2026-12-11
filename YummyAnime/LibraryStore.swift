@@ -7,11 +7,21 @@ final class LibraryStore: ObservableObject {
     @Published private(set) var favoriteAnime: [Anime] = []
 
     init() {
-        favorites = Set(UserDefaults.standard.array(forKey: "mori.favorites") as? [Int] ?? [])
-        if let data = UserDefaults.standard.data(forKey: "mori.favoriteAnime"),
+        let defaults = UserDefaults.standard
+        let savedIDs = defaults.array(forKey: "yummyanime.favorites") as? [Int]
+            ?? defaults.array(forKey: "mori.favorites") as? [Int]
+            ?? []
+        favorites = Set(savedIDs)
+        let savedData = defaults.data(forKey: "yummyanime.favoriteAnime")
+            ?? defaults.data(forKey: "mori.favoriteAnime")
+        if let data = savedData,
            let savedAnime = try? JSONDecoder().decode([Anime].self, from: data) {
             favoriteAnime = savedAnime
             favorites.formUnion(savedAnime.map(\.id))
+        }
+        defaults.set(Array(favorites), forKey: "yummyanime.favorites")
+        if let data = try? JSONEncoder().encode(favoriteAnime) {
+            defaults.set(data, forKey: "yummyanime.favoriteAnime")
         }
     }
 
@@ -25,9 +35,9 @@ final class LibraryStore: ObservableObject {
             favorites.insert(anime.id)
             favoriteAnime.append(anime)
         }
-        UserDefaults.standard.set(Array(favorites), forKey: "mori.favorites")
+        UserDefaults.standard.set(Array(favorites), forKey: "yummyanime.favorites")
         if let data = try? JSONEncoder().encode(favoriteAnime) {
-            UserDefaults.standard.set(data, forKey: "mori.favoriteAnime")
+            UserDefaults.standard.set(data, forKey: "yummyanime.favoriteAnime")
         }
     }
 }

@@ -1,15 +1,15 @@
 import SwiftUI
 
 @main
-struct MoriApp: App {
+struct YummyAnimeApp: App {
     @StateObject private var library = LibraryStore()
 
     var body: some Scene {
         WindowGroup {
-            MoriRootView()
+            YummyAnimeRootView()
                 .environmentObject(library)
                 .preferredColorScheme(.dark)
-                .tint(MoriStyle.coral)
+                .tint(YummyAnimeStyle.brandRed)
         }
     }
 }

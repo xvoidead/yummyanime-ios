@@ -9,8 +9,8 @@ struct ScheduleAnimeRow: View {
                 if let image = phase.image {
                     image.resizable().scaledToFill()
                 } else {
-                    Rectangle().fill(MoriStyle.surfaceRaised)
-                        .overlay { Image(systemName: "play.rectangle").foregroundStyle(MoriStyle.muted) }
+                    Rectangle().fill(YummyAnimeStyle.surfaceRaised)
+                        .overlay { Image(systemName: "play.rectangle").foregroundStyle(YummyAnimeStyle.muted) }
                 }
             }
             .frame(width: 62, height: 82)
@@ -21,25 +21,25 @@ struct ScheduleAnimeRow: View {
                 Text(item.title).font(.subheadline.weight(.semibold)).lineLimit(2)
                 if let aired = item.episodes?.aired, let count = item.episodes?.count, count > 0 {
                     Text("Вышло \(aired) из \(count) серий")
-                        .font(.caption).foregroundStyle(MoriStyle.muted)
+                        .font(.caption).foregroundStyle(YummyAnimeStyle.muted)
                 } else if let aired = item.episodes?.aired {
-                    Text("Вышло серий: \(aired)").font(.caption).foregroundStyle(MoriStyle.muted)
+                    Text("Вышло серий: \(aired)").font(.caption).foregroundStyle(YummyAnimeStyle.muted)
                 }
                 if let nextDate = item.nextDate, nextDate >= .now {
                     Label(nextDate.formatted(date: .abbreviated, time: .shortened), systemImage: "calendar")
-                        .font(.caption2).foregroundStyle(MoriStyle.coral)
+                        .font(.caption2).foregroundStyle(YummyAnimeStyle.brandRed)
                 } else if item.nextDate != nil {
                     Label("Дата серии уточняется", systemImage: "clock")
-                        .font(.caption2).foregroundStyle(MoriStyle.muted)
+                        .font(.caption2).foregroundStyle(YummyAnimeStyle.muted)
                 }
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
-                .font(.caption.weight(.semibold)).foregroundStyle(MoriStyle.muted)
+                .font(.caption.weight(.semibold)).foregroundStyle(YummyAnimeStyle.muted)
                 .accessibilityHidden(true)
         }
         .padding(10)
-        .background(MoriStyle.surface, in: RoundedRectangle(cornerRadius: 16))
+        .background(YummyAnimeStyle.surface, in: RoundedRectangle(cornerRadius: 16))
         .contentShape(RoundedRectangle(cornerRadius: 16))
         .accessibilityElement(children: .combine)
         .accessibilityHint("Открыть карточку и проверить доступность серий")

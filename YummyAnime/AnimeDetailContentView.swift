@@ -23,7 +23,7 @@ struct AnimeDetailContentView: View {
                                     .font(.caption.weight(.medium))
                                     .padding(.horizontal, 12)
                                     .padding(.vertical, 8)
-                                    .background(MoriStyle.surfaceRaised, in: Capsule())
+                                    .background(YummyAnimeStyle.surfaceRaised, in: Capsule())
                             }
                         }
                     }
@@ -41,24 +41,24 @@ struct AnimeDetailContentView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text("Серии").font(.title3.weight(.bold))
                     Spacer()
-                    if isLoadingVideos { ProgressView().tint(MoriStyle.coral).scaleEffect(0.85) }
+                    if isLoadingVideos { ProgressView().tint(YummyAnimeStyle.brandRed).scaleEffect(0.85) }
                 }
                 .padding(.top, 5)
 
                 if let videoError {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Не удалось загрузить серии").font(.subheadline.weight(.semibold))
-                        Text(videoError).font(.footnote).foregroundStyle(MoriStyle.muted)
+                        Text(videoError).font(.footnote).foregroundStyle(YummyAnimeStyle.muted)
                         Button("Повторить", action: onRetryVideos)
                             .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(MoriStyle.coral)
+                            .foregroundStyle(YummyAnimeStyle.brandRed)
                     }
                     .padding(14)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(MoriStyle.surface, in: RoundedRectangle(cornerRadius: 16))
+                    .background(YummyAnimeStyle.surface, in: RoundedRectangle(cornerRadius: 16))
                 } else if !isLoadingVideos && videos.isEmpty {
                     Text("Серии пока не добавлены.")
-                        .font(.subheadline).foregroundStyle(MoriStyle.muted)
+                        .font(.subheadline).foregroundStyle(YummyAnimeStyle.muted)
                 }
 
                 ForEach(sourceGroups) { group in
@@ -67,7 +67,7 @@ struct AnimeDetailContentView: View {
 
                 if !videos.isEmpty {
                     Text("Видео воспроизводится сторонним плеером. Доступность зависит от источника.")
-                        .font(.caption).foregroundStyle(MoriStyle.muted)
+                        .font(.caption).foregroundStyle(YummyAnimeStyle.muted)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, 2)
                 }
@@ -76,6 +76,6 @@ struct AnimeDetailContentView: View {
             .padding(.bottom, 28)
         }
         .scrollIndicators(.hidden)
-        .background(MoriStyle.background.ignoresSafeArea())
+        .background(YummyAnimeStyle.background.ignoresSafeArea())
     }
 }

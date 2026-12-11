@@ -1,4 +1,4 @@
-# Mori visual direction
+# YummyAnime visual direction
 
 ## Product task
 
@@ -6,7 +6,7 @@ Help someone find a suitable anime, understand what they are opening, choose a d
 
 ## Direction
 
-Use a quiet cinema atmosphere: near-black warm surfaces keep attention on real cover art, while one coral accent marks primary actions and selected state. The home screen should lead with discovery and a distinct featured title, then move into compact poster shelves. The detail screen should answer “what is this?” before offering episodes. The player should remove app chrome and keep only a clear close action and episode context.
+Use a quiet cinema atmosphere: near-black warm surfaces keep attention on real cover art, while one red accent marks primary actions and selected state. The home screen should lead with discovery and a distinct featured title, then move into compact poster shelves. The detail screen should answer “what is this?” before offering episodes. The player should remove app chrome and keep only a clear close action and episode context.
 
 ## Hierarchy and components
 
@@ -20,11 +20,11 @@ Use a quiet cinema atmosphere: near-black warm surfaces keep attention on real c
 
 ## Tokens
 
-- Background: `MoriStyle.background` (warm near-black).
-- Surfaces: `MoriStyle.surface` and `MoriStyle.surfaceRaised`.
-- Primary action and selection: `MoriStyle.coral`.
-- Secondary text: `MoriStyle.muted`, with sufficient contrast for essential metadata.
-- Rating: `MoriStyle.lime`, only where an actual rating exists.
+- Background: `YummyAnimeStyle.background` (near-black).
+- Surfaces: `YummyAnimeStyle.surface` and `YummyAnimeStyle.surfaceRaised`.
+- Primary action and selection: `YummyAnimeStyle.brandRed`.
+- Secondary text: `YummyAnimeStyle.muted`, with sufficient contrast for essential metadata.
+- Rating: `YummyAnimeStyle.lime`, only where an actual rating exists.
 - Use system typography and let Dynamic Type grow text; use rounded system faces only for prominent display titles.
 
 ## Appearance and behavior
