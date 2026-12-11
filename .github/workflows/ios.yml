@@ -14,6 +14,8 @@ jobs:
   build:
     runs-on: macos-latest
     timeout-minutes: 30
+    env:
+      YANI_APPLICATION_TOKEN: ${{ secrets.YANI_APPLICATION_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -34,6 +36,7 @@ jobs:
           -destination 'generic/platform=iOS'
           -derivedDataPath build
           CODE_SIGNING_ALLOWED=NO
+          YANI_APPLICATION_TOKEN="$YANI_APPLICATION_TOKEN"
           build
 
       - name: Package unsigned IPA

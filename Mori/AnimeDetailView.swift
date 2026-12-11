@@ -4,101 +4,137 @@ struct AnimeDetailView: View {
     @EnvironmentObject private var library: LibraryStore
     @Environment(\.dismiss) private var dismiss
     let anime: Anime
-    @State private var videos: [AnimeVideo] = []
-    @State private var isLoading = true
-    @State private var selectedVideo: AnimeVideo?
-    @State private var failed = false
 
-    private var groupedVideos: [(String, [AnimeVideo])] {
-        let groups = Dictionary(grouping: videos, by: \.dubbing)
-        return groups.keys.sorted().map { ($0, groups[$0] ?? []) }
+    @State private var details: Anime?
+    @State private var videos: [AnimeVideo] = []
+    @State private var isValidating = true
+    @State private var isLoadingVideos = false
+    @State private var selectedVideo: AnimeVideo?
+    @State private var detailError: String?
+    @State private var videoError: String?
+    @State private var isAgeRestricted = false
+
+    private var currentAnime: Anime { details ?? anime }
+    private var sourceGroups: [VideoSourceGroup] {
+        Dictionary(grouping: videos) { "\($0.dubbing)|\($0.playerName)" }
+            .values
+            .map { group in
+                let first = group[0]
+                return VideoSourceGroup(
+                    dubbing: first.dubbing,
+                    player: first.playerName,
+                    episodes: group.sorted { $0.episodeSortValue < $1.episodeSortValue }
+                )
+            }
+            .sorted {
+                if $0.dubbing != $1.dubbing { return $0.dubbing < $1.dubbing }
+                return $0.player < $1.player
+            }
     }
 
     var body: some View {
         NavigationStack {
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 18) {
-                    detailHero
-                    HStack {
-                        Label(anime.type?.name ?? "Аниме", systemImage: "sparkles")
-                        if let year = anime.year { Text("·  \(year)") }
-                        if let age = anime.minAge?.title { Text("·  \(age)") }
-                        Spacer()
-                        if anime.ratingValue > 0 { Label(String(format: "%.1f", anime.ratingValue), systemImage: "star.fill").foregroundStyle(MoriStyle.lime) }
-                    }.font(.system(size: 11, weight: .medium)).foregroundStyle(MoriStyle.muted)
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 7) { ForEach(anime.genreNames, id: \.self) { Text($0).font(.system(size: 10, weight: .medium)).padding(.horizontal, 11).padding(.vertical, 8).background(MoriStyle.surfaceRaised, in: Capsule()) } }
+            Group {
+                if isValidating {
+                    ProgressView("Проверяем карточку аниме…")
+                        .tint(MoriStyle.coral)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else if isAgeRestricted {
+                    ContentUnavailableView(
+                        "Тайтл недоступен",
+                        systemImage: "lock.fill",
+                        description: Text("В приложении доступны тайтлы с маркировкой до PG-13 включительно.")
+                    )
+                } else if let detailError {
+                    ContentUnavailableView(
+                        "Не получилось проверить тайтл",
+                        systemImage: "wifi.exclamationmark",
+                        description: Text(detailError)
+                    )
+                    .overlay(alignment: .bottom) {
+                        Button("Попробовать снова") { Task { await loadDetails() } }
+                            .buttonStyle(.borderedProminent)
+                            .tint(MoriStyle.coral)
+                            .padding(.bottom, 40)
                     }
-                    Text(anime.description ?? "Описание пока не добавлено.")
-                        .font(.system(size: 13)).foregroundStyle(.white.opacity(0.76)).lineSpacing(5)
-                    HStack {
-                        Text("Серии и озвучки").font(.system(size: 18, weight: .bold, design: .rounded))
-                        Spacer()
-                        if isLoading { ProgressView().tint(MoriStyle.coral).scaleEffect(0.8) }
-                    }.padding(.top, 4)
-                    if failed {
-                        Text("Не удалось загрузить список серий. Попробуй позже.").font(.footnote).foregroundStyle(MoriStyle.muted)
-                    } else if !isLoading && videos.isEmpty {
-                        Text("Серии пока недоступны.").font(.footnote).foregroundStyle(MoriStyle.muted)
-                    }
-                    ForEach(groupedVideos, id: \.0) { dubbing, episodes in
-                        VStack(alignment: .leading, spacing: 9) {
-                            Text(dubbing).font(.system(size: 12, weight: .semibold)).foregroundStyle(.white.opacity(0.83))
-                            Text(episodes.first?.playerName ?? "Встроенный плеер").font(.system(size: 10)).foregroundStyle(MoriStyle.muted)
-                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8)], alignment: .leading, spacing: 8) {
-                                ForEach(episodes.prefix(48)) { video in
-                                    Button { selectedVideo = video } label: {
-                                        Text("Серия \(video.episodeLabel)").font(.system(size: 11, weight: .semibold))
-                                            .foregroundStyle(.white).padding(.horizontal, 11).padding(.vertical, 10)
-                                            .background(MoriStyle.surfaceRaised, in: RoundedRectangle(cornerRadius: 10))
-                                    }.buttonStyle(.plain)
-                                }
-                            }
-                        }.padding(14).background(MoriStyle.surface, in: RoundedRectangle(cornerRadius: 16))
-                    }
-                    Text("Плеер предоставляется сторонним сервисом. Его доступность зависит от этого сервиса.")
-                        .font(.system(size: 10)).foregroundStyle(MoriStyle.muted).padding(.top, 5)
-                }.padding(.horizontal, 18).padding(.bottom, 30)
+                } else if let details {
+                    AnimeDetailContentView(
+                        anime: details,
+                        videos: videos,
+                        sourceGroups: sourceGroups,
+                        isLoadingVideos: isLoadingVideos,
+                        videoError: videoError,
+                        onRetryVideos: { Task { await loadVideos() } },
+                        onPlay: { selectedVideo = $0 }
+                    )
+                }
             }
             .background(MoriStyle.background.ignoresSafeArea())
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) { Button("Готово") { dismiss() }.foregroundStyle(.white.opacity(0.85)) }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { library.toggle(anime) } label: { Image(systemName: library.contains(anime) ? "heart.fill" : "heart").foregroundStyle(library.contains(anime) ? MoriStyle.coral : .white) }
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Закрыть", systemImage: "xmark") { dismiss() }
+                        .labelStyle(.iconOnly)
+                        .accessibilityLabel("Закрыть карточку")
+                }
+                if !isValidating && !isAgeRestricted && detailError == nil {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button { library.toggle(currentAnime) } label: {
+                            Image(systemName: library.contains(currentAnime) ? "heart.fill" : "heart")
+                                .foregroundStyle(library.contains(currentAnime) ? MoriStyle.coral : .white)
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .accessibilityLabel(library.contains(currentAnime) ? "Убрать из избранного" : "Добавить в избранное")
+                    }
                 }
             }
-            .toolbarBackground(MoriStyle.background.opacity(0.95), for: .navigationBar)
+            .toolbarBackground(MoriStyle.background, for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
-            .task { await loadVideos() }
+            .task { await loadDetails() }
             .fullScreenCover(item: $selectedVideo) { video in
-                if let raw = video.iframeURL, let url = URL(string: raw), url.scheme == "https" {
+                if let url = video.safePlayerURL {
                     MoriPlayerView(url: url, title: "Серия \(video.episodeLabel)")
                 } else {
-                    ContentUnavailableView("Плеер недоступен", systemImage: "play.slash", description: Text("Не получилось открыть эту серию."))
+                    ContentUnavailableView(
+                        "Плеер недоступен",
+                        systemImage: "play.slash",
+                        description: Text("Сервис не вернул безопасную HTTPS-ссылку на эту серию.")
+                    )
                 }
             }
         }
         .preferredColorScheme(.dark)
     }
 
-    private var detailHero: some View {
-        ZStack(alignment: .bottomLeading) {
-            AsyncImage(url: anime.posterURL) { phase in
-                if let image = phase.image { image.resizable().scaledToFill() }
-                else { LinearGradient(colors: [MoriStyle.coral.opacity(0.4), MoriStyle.surface, .black], startPoint: .topLeading, endPoint: .bottomTrailing) }
-            }.frame(maxWidth: .infinity).frame(height: 320).clipped()
-            LinearGradient(colors: [.clear, MoriStyle.background], startPoint: .center, endPoint: .bottom)
-            Text(anime.displayTitle).font(.system(size: 26, weight: .heavy, design: .rounded)).tracking(-0.6)
-                .lineLimit(3).padding(18)
+    @MainActor private func loadDetails() async {
+        isValidating = true
+        detailError = nil
+        videoError = nil
+        videos = []
+        isAgeRestricted = false
+        defer { isValidating = false }
+
+        do {
+            let freshAnime = try await AnimeAPI.anime(id: anime.id)
+            details = freshAnime
+            guard freshAnime.ageValue <= 3 else {
+                isAgeRestricted = true
+                return
+            }
+            await loadVideos()
+        } catch {
+            detailError = error.localizedDescription
         }
-        .frame(height: 320).clipShape(RoundedRectangle(cornerRadius: 20))
-        .overlay(RoundedRectangle(cornerRadius: 20).stroke(.white.opacity(0.08), lineWidth: 1))
-        .padding(.top, 8)
     }
 
     @MainActor private func loadVideos() async {
-        do { videos = try await AnimeAPI.videos(for: anime.id); failed = false }
-        catch { failed = true }
-        isLoading = false
+        isLoadingVideos = true
+        videoError = nil
+        defer { isLoadingVideos = false }
+        do {
+            videos = try await AnimeAPI.videos(for: anime.id)
+                .filter { $0.safePlayerURL != nil }
+        } catch {
+            videoError = error.localizedDescription
+        }
     }
 }
