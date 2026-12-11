@@ -46,9 +46,9 @@ jobs:
           zip -qry YummyAnime-unsigned.ipa Payload
 
       - name: Upload IPA artifact
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
-          name: YummyAnime-unsigned-ipa
           path: YummyAnime-unsigned.ipa
+          archive: false
           if-no-files-found: error
           retention-days: 14
