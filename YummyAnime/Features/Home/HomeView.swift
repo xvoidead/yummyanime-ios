@@ -6,7 +6,6 @@ struct HomeView: View {
     @EnvironmentObject private var account: AccountStore
     @EnvironmentObject private var navigation: AppNavigation
     @StateObject private var viewModel = HomeViewModel()
-    @State private var heroIndex = 0
 
     let onAccountTap: () -> Void
     let onSearchTap: () -> Void
@@ -55,13 +54,13 @@ struct HomeView: View {
                                 personalGenreSection
                             }
 
-                            if !viewModel.trending.isEmpty {
+                            if viewModel.trending.count > 1 {
                                 AnimeHorizontalRow(
-                                    title: "В тренде",
-                                    subtitle: "Лучшие оценки пользователей",
+                                    title: "Ещё популярное",
+                                    subtitle: "Тайтлы с высокими оценками",
                                     actionTitle: "Каталог",
                                     action: { navigation.selectedTab = 1 },
-                                    anime: viewModel.trending
+                                    anime: Array(viewModel.trending.dropFirst())
                                 )
                             }
 
@@ -251,15 +250,14 @@ struct HomeView: View {
     }
 
     private var heroItems: [Anime] {
-        let top = Array(viewModel.trending.prefix(5))
-        if !top.isEmpty { return top }
+        if let top = viewModel.trending.first { return [top] }
         if let featured = viewModel.featured { return [featured] }
         return []
     }
 
     private var heroCarousel: some View {
-        TabView(selection: $heroIndex) {
-            ForEach(Array(heroItems.enumerated()), id: \.element.id) { index, item in
+        Group {
+            if let item = heroItems.first {
                 NavigationLink(value: AppRoute.anime(item)) {
                     FeaturedCard(
                         anime: item,
@@ -271,11 +269,8 @@ struct HomeView: View {
                 .contextMenu {
                     AnimeLibraryContextMenu(anime: item)
                 }
-                .tag(index)
             }
         }
-        .tabViewStyle(.page(indexDisplayMode: heroItems.count > 1 ? .automatic : .never))
-        .frame(height: 424)
         .padding(.top, 8)
     }
 }

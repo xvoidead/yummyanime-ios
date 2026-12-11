@@ -336,116 +336,75 @@ struct AnimeListRowCard: View {
 
 struct FeaturedCard: View {
     let anime: Anime
+    var rank: Int = 1
     var listKind: AnimeListKind? = nil
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            RemoteImage(url: anime.poster?.largeURL)
-                .frame(height: 398)
-
-            LinearGradient(
-                stops: [
-                    .init(color: Color.black.opacity(0.18), location: 0.0),
-                    .init(color: .clear, location: 0.24),
-                    .init(color: Color.black.opacity(0.25), location: 0.50),
-                    .init(color: Theme.background.opacity(0.88), location: 0.82),
-                    .init(color: Theme.background.opacity(0.98), location: 1.0)
-                ],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-
-            VStack(alignment: .leading, spacing: 10) {
-                HStack(alignment: .center) {
-                    HStack(spacing: 5) {
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 10, weight: .bold))
-                        Text("В тренде")
-                            .font(.app(11, weight: .bold))
-                    }
-                    .foregroundStyle(Color.white)
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(Theme.brand))
-
-                    Spacer()
-
-                    if let rating = anime.ratingText {
-                        RatingBadge(value: rating)
-                    }
+        HStack(spacing: 14) {
+            RemoteImage(url: anime.poster?.largeURL ?? anime.poster?.cardURL)
+                .frame(width: 122, height: 184)
+                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                .overlay(alignment: .topLeading) {
+                    Text(String(format: "%02d", rank))
+                        .font(.app(11, weight: .heavy))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 5)
+                        .background(Theme.brand, in: Capsule())
+                        .padding(8)
                 }
 
-                Spacer(minLength: 10)
+            VStack(alignment: .leading, spacing: 9) {
+                Text("ПОПУЛЯРНОЕ СЕЙЧАС")
+                    .font(.app(9, weight: .heavy))
+                    .tracking(1)
+                    .foregroundStyle(Theme.brand)
+                    .lineLimit(1)
 
                 Text(anime.title)
-                    .font(.app(24, weight: .heavy))
+                    .font(.app(18, weight: .heavy))
                     .foregroundStyle(Theme.textPrimary)
-                    .lineLimit(2)
+                    .lineLimit(3)
                     .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 HStack(spacing: 6) {
-                    if let year = anime.yearText {
-                        cinemaMetaPill(year)
-                    }
-                    if let type = anime.typeName {
-                        cinemaMetaPill(type)
-                    }
-                    if let episodes = anime.episodesText {
-                        cinemaMetaPill(episodes)
-                    }
-                }
-
-                HStack(spacing: 10) {
-                    HStack(spacing: 7) {
-                        Image(systemName: "play.fill")
+                    if let rating = anime.ratingText {
+                        Image(systemName: "star.fill")
                             .font(.system(size: 11, weight: .bold))
-                        Text("Смотреть")
-                            .font(.app(13.5, weight: .bold))
+                            .foregroundStyle(Theme.gold)
+                        Text(rating)
+                            .font(.app(12, weight: .bold))
+                            .foregroundStyle(Theme.textPrimary)
                     }
-                    .foregroundStyle(Theme.onAccent)
-                    .padding(.horizontal, 19)
-                    .padding(.vertical, 11)
-                    .background(RoundedRectangle(cornerRadius: 13, style: .continuous).fill(Theme.brand))
-
-                    if let listKind {
-                        HStack(spacing: 5) {
-                            Image(systemName: listKind.icon)
-                                .font(.system(size: 11, weight: .semibold))
-                            Text(listKind.title)
-                                .font(.app(12, weight: .semibold))
-                        }
-                        .foregroundStyle(Theme.textPrimary)
-                        .padding(.horizontal, 13)
-                        .padding(.vertical, 10)
-                        .background(Capsule().fill(Theme.surfaceRaised))
-                        .overlay(Capsule().stroke(Theme.strokeStrong, lineWidth: 1))
-                    } else if let genre = anime.genres?.first?.title {
-                        Text(genre)
-                            .font(.app(12, weight: .semibold))
-                            .foregroundStyle(Theme.textSecondary)
-                            .lineLimit(1)
-                    }
+                    if let year = anime.yearText { Text(year) }
+                    if let type = anime.typeName { Text(type) }
+                    if let listKind { Text(listKind.title).foregroundStyle(Theme.brand) }
                 }
-            }
-            .padding(18)
-        }
-        .frame(height: 398)
-        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .stroke(Color.white.opacity(0.10), lineWidth: 1)
-        }
-        .contentShape(Rectangle())
-    }
+                .font(.app(11, weight: .medium))
+                .foregroundStyle(Theme.textSecondary)
+                .lineLimit(1)
 
-    private func cinemaMetaPill(_ text: String) -> some View {
-        Text(text)
-            .font(.app(11, weight: .semibold))
-            .foregroundStyle(Color.white.opacity(0.92))
-            .padding(.horizontal, 9)
-            .padding(.vertical, 4)
-            .background(Capsule().fill(Color.black.opacity(0.45)))
-            .overlay(Capsule().stroke(Color.white.opacity(0.16), lineWidth: 1))
+                Spacer(minLength: 0)
+
+                HStack(spacing: 6) {
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 11, weight: .bold))
+                    Text("Открыть тайтл")
+                        .font(.app(12, weight: .bold))
+                }
+                .foregroundStyle(.white)
+                .padding(.horizontal, 12)
+                .frame(height: 38)
+                .background(Theme.brand, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+        }
+        .padding(14)
+        .frame(height: 212)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.strokeStrong, lineWidth: 1))
+        .contentShape(Rectangle())
     }
 }
 
@@ -831,12 +790,16 @@ struct SiteTopBar: View {
                 .tint(Theme.accent)
                 .frame(width: 56, height: 44)
         } else {
-            Text("Войти")
-                .font(.app(12.5, weight: .bold))
-                .foregroundStyle(Theme.onAccent)
-                .padding(.horizontal, 14)
-                .frame(minHeight: 44)
-                .background(Capsule().fill(Theme.brand))
+            HStack(spacing: 6) {
+                Image(systemName: "person.crop.circle")
+                    .font(.system(size: 14, weight: .semibold))
+                Text("Войти")
+                    .font(.app(12.5, weight: .bold))
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 13)
+            .frame(minHeight: 44)
+            .background(Capsule().fill(Theme.brand))
         }
     }
 }

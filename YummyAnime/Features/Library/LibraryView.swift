@@ -639,6 +639,21 @@ struct LibraryView: View {
                     .fill(Theme.stroke)
                     .frame(height: 1)
 
+                HStack {
+                    Text("Автор приложения")
+                        .font(.app(11, weight: .regular))
+                        .foregroundStyle(Theme.textSecondary)
+                    Spacer()
+                    Text("xvoidead")
+                        .font(.app(11, weight: .semibold))
+                        .foregroundStyle(Theme.textPrimary)
+                }
+                .padding(12)
+
+                Rectangle()
+                    .fill(Theme.stroke)
+                    .frame(height: 1)
+
                 Text("Неофициальный клиент для личного использования. Данные, постеры и видео принадлежат их правообладателям и проекту yummyani.me.")
                     .font(.app(10, weight: .regular))
                     .foregroundStyle(Theme.textTertiary)
