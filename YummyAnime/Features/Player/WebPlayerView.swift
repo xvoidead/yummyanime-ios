@@ -321,6 +321,62 @@ struct WebPlayerView: UIViewRepresentable {
                 return el && (el.tagName === 'VIDEO' || el.tagName === 'AUDIO');
             }
 
+            // Some embedded providers keep their HTMLVideoElement at the
+            // original 360pt mobile width when WebKit promotes it to the
+            // landscape full-screen presentation. Stretch the element's
+            // viewport box while preserving the source aspect ratio.
+            var videoStyleBeforeFullscreen = new WeakMap();
+            function fitFullscreenVideo(el) {
+                if (!el || el.tagName !== 'VIDEO') { return; }
+                if (!videoStyleBeforeFullscreen.has(el)) {
+                    videoStyleBeforeFullscreen.set(el, el.getAttribute('style'));
+                }
+                el.style.setProperty('width', '100vw', 'important');
+                el.style.setProperty('height', '100vh', 'important');
+                el.style.setProperty('max-width', 'none', 'important');
+                el.style.setProperty('max-height', 'none', 'important');
+                el.style.setProperty('object-fit', 'contain', 'important');
+                el.style.setProperty('margin', '0', 'important');
+            }
+
+            function restoreVideoSize(el) {
+                if (!el || !videoStyleBeforeFullscreen.has(el)) { return; }
+                var previous = videoStyleBeforeFullscreen.get(el);
+                if (previous === null) { el.removeAttribute('style'); }
+                else { el.setAttribute('style', previous); }
+                videoStyleBeforeFullscreen.delete(el);
+            }
+
+            var fullscreenStyle = document.createElement('style');
+            fullscreenStyle.textContent = [
+                'video:fullscreen, video:-webkit-full-screen {' +
+                    'width:100vw !important;height:100vh !important;' +
+                    'max-width:none !important;max-height:none !important;' +
+                    'object-fit:contain !important;margin:0 !important;' +
+                '}',
+                'video::-webkit-media-controls {' +
+                    'max-width:100vw !important;' +
+                '} '
+            ].join('');
+            (document.head || document.documentElement).appendChild(fullscreenStyle);
+
+            document.addEventListener('webkitbeginfullscreen', function(e) {
+                fitFullscreenVideo(e.target);
+            }, true);
+            document.addEventListener('webkitendfullscreen', function(e) {
+                restoreVideoSize(e.target);
+            }, true);
+            document.addEventListener('fullscreenchange', function() {
+                if (document.fullscreenElement) {
+                    fitFullscreenVideo(document.fullscreenElement);
+                } else {
+                    var videos = document.querySelectorAll('video');
+                    for (var i = 0; i < videos.length; i++) {
+                        restoreVideoSize(videos[i]);
+                    }
+                }
+            }, true);
+
             function maybeSeek(el) {
                 if (didSeek || resumeAt < 3 || !isMedia(el)) { return; }
                 var d = el.duration;
