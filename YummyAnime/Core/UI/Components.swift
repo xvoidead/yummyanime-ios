@@ -344,14 +344,14 @@ struct FeaturedCard: View {
         HStack(spacing: 14) {
             RemoteImage(url: anime.poster?.largeURL ?? anime.poster?.cardURL)
                 .frame(width: 122, height: 184)
-                .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
                 .overlay(alignment: .topLeading) {
                     Text(String(format: "%02d", rank))
                         .font(.app(11, weight: .heavy))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 5)
-                        .background(Theme.brand, in: Capsule())
+                        .background(Theme.brand, in: RoundedRectangle(cornerRadius: 3))
                         .padding(8)
                 }
 
@@ -397,14 +397,14 @@ struct FeaturedCard: View {
                 .foregroundStyle(.white)
                 .padding(.horizontal, 12)
                 .frame(height: 38)
-                .background(Theme.brand, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .background(Theme.brand, in: RoundedRectangle(cornerRadius: 4))
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
         .padding(14)
         .frame(height: 212)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Theme.strokeStrong, lineWidth: 1))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 5))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.brand).frame(height: 2) }
         .contentShape(Rectangle())
     }
 }
@@ -683,9 +683,9 @@ struct SiteLogo: View {
                 Text("Yummy")
                     .foregroundStyle(Theme.textPrimary)
                 Text("Anime")
-                    .foregroundStyle(Theme.brand)
+                    .foregroundStyle(Theme.textPrimary)
             }
-            .font(.app(20, weight: .bold))
+            .font(.app(18, weight: .bold))
             .tracking(-0.4)
             .lineLimit(1)
         }

@@ -78,18 +78,13 @@ struct ScheduleView: View {
             }
             .frame(width: 56, height: 76)
             .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(
-                        isSelected
-                            ? LinearGradient(colors: [Theme.brand, Theme.accentSecondary], startPoint: .top, endPoint: .bottom)
-                            : LinearGradient(colors: [Theme.surface, Theme.surface], startPoint: .top, endPoint: .bottom)
-                    )
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(isSelected ? Theme.brand : Theme.surface)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                RoundedRectangle(cornerRadius: 4)
                     .stroke(isSelected ? Color.white.opacity(0.22) : Theme.stroke, lineWidth: 1)
             )
-            .shadow(color: isSelected ? Theme.brand.opacity(0.18) : Color.clear, radius: 8, y: 2)
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(Formatters.weekday(date)), \(Formatters.dayMonth(date))")
@@ -185,9 +180,9 @@ private struct ScheduleRow: View {
         HStack(alignment: .top, spacing: 12) {
             RemoteImage(url: item.poster?.thumbnailURL)
                 .frame(width: 62, height: 88)
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                .clipShape(RoundedRectangle(cornerRadius: 4))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    RoundedRectangle(cornerRadius: 4)
                         .stroke(Theme.stroke, lineWidth: 1)
                 )
 
@@ -222,8 +217,8 @@ private struct ScheduleRow: View {
                         .foregroundStyle(Theme.textPrimary)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 5)
-                        .background(Capsule().fill(Theme.surfaceRaised))
-                        .overlay(Capsule().stroke(Theme.stroke, lineWidth: 1))
+                        .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 4))
+                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Theme.stroke, lineWidth: 1))
                 }
 
                 Image(systemName: "chevron.right")
@@ -234,6 +229,6 @@ private struct ScheduleRow: View {
         }
         .padding(11)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .surfaceCard(cornerRadius: 14)
+        .surfaceCard(cornerRadius: 5)
     }
 }

@@ -7,10 +7,10 @@ Make the YummyAnime catalog feel like a polished, native companion to yummyani.m
 ## Visual system
 
 - Use a charcoal canvas (#262626), flat gray section surfaces, and the site's coral red (#FF6666) for separators and selected states.
-- Use the native iOS system font. Keep titles compact and readable instead of relying on oversized rounded display text.
+- Use the bundled Open Sans family, which matches the site's typography. Keep titles compact and readable instead of relying on oversized rounded display text.
 - Keep posters in a consistent portrait crop. Use wide artwork only for a featured title or an ongoing release shelf.
 - Use short, clear metadata chips for rating, year, format, and episode count. Never show a rating unless the API provides one.
-- Use near-square corners, thin borders, and no ambient glow or glass effects on ordinary content.
+- Use near-square corners, thin borders, and no ambient glow or glass effects on ordinary content. Save translucent overlays for the playback HUD only when they help controls stay readable over video.
 
 ## Screen hierarchy
 
@@ -20,6 +20,7 @@ Make the YummyAnime catalog feel like a polished, native companion to yummyani.m
 - Details: use a clear poster and metadata panel, show synopsis and facts before episode selection, group sources by dubbing, and keep secondary players easy to compare.
 - Player: minimize app chrome during playback; keep close, episode context, source selection, and resume controls accessible. Use solid high contrast controls with generous touch areas and restrained artwork tint.
 - Library: distinguish favorites, lists, and continue watching with consistent poster cards and progress indicators.
+- Account and profile: use flat charcoal sections, coral rules, and the same compact action shapes as the catalog.
 
 ## Interaction and accessibility
 

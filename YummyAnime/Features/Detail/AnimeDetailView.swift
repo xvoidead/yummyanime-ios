@@ -29,7 +29,7 @@ struct AnimeDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: 16) {
                 if viewModel.isAgeRestricted {
                     VStack(alignment: .leading, spacing: 14) {
                         Image(systemName: "hand.raised.fill")
@@ -46,7 +46,7 @@ struct AnimeDetailView: View {
                             .font(.app(15, weight: .bold))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity, minHeight: 50)
-                            .background(Theme.brand, in: RoundedRectangle(cornerRadius: 15))
+                            .background(Theme.brand, in: RoundedRectangle(cornerRadius: 4))
                     }
                     .padding(22)
                     .frame(maxWidth: .infinity, minHeight: 340, alignment: .leading)
@@ -166,9 +166,9 @@ struct AnimeDetailView: View {
                     ambientColor = extracted
                 }
             }
-            .frame(width: 132, height: 198)
-            .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.strokeStrong, lineWidth: 1))
+            .frame(width: 122, height: 183)
+            .clipShape(RoundedRectangle(cornerRadius: 4))
+            .overlay(RoundedRectangle(cornerRadius: 4).stroke(Theme.strokeStrong, lineWidth: 1))
 
             VStack(alignment: .leading, spacing: 9) {
                 if let status = anime.statusText, let alias = anime.animeStatus?.alias {
@@ -178,7 +178,7 @@ struct AnimeDetailView: View {
                 }
 
                 Text(anime.title)
-                    .font(.app(22, weight: .heavy))
+                    .font(.app(19, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .lineLimit(4)
                     .multilineTextAlignment(.leading)
@@ -207,8 +207,8 @@ struct AnimeDetailView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(Theme.contentPadding)
-        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(Theme.stroke, lineWidth: 1))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 5))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.brand).frame(height: 2) }
         .padding(.horizontal, Theme.contentPadding)
         .padding(.top, 12)
     }
@@ -243,8 +243,7 @@ struct AnimeDetailView: View {
                 .foregroundStyle(Theme.onAccent)
                 .frame(maxWidth: .infinity)
                 .frame(height: 48)
-                .background(Capsule().fill(Theme.accentGradient))
-                .accentGlow(radius: 16, intensity: 0.34)
+                .background(Theme.brand, in: RoundedRectangle(cornerRadius: 4))
                 .opacity(viewModel.videos.isEmpty && !viewModel.isLoadingVideos ? 0.55 : 1)
             }
             .buttonStyle(.plain)
@@ -255,9 +254,9 @@ struct AnimeDetailView: View {
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(isFavorite ? Theme.brand : Theme.textPrimary)
                     .frame(width: 48, height: 48)
-                    .background(Circle().fill(Theme.surface))
+                    .background(Theme.surface, in: RoundedRectangle(cornerRadius: 4))
                     .overlay(
-                        Circle()
+                        RoundedRectangle(cornerRadius: 4)
                             .stroke(isFavorite ? Theme.brand.opacity(0.65) : Theme.stroke, lineWidth: 1)
                     )
             }
@@ -269,8 +268,8 @@ struct AnimeDetailView: View {
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(Theme.textPrimary)
                         .frame(width: 48, height: 48)
-                        .background(Circle().fill(Theme.surface))
-                        .overlay(Circle().stroke(Theme.stroke, lineWidth: 1))
+                        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 4))
+                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Theme.stroke, lineWidth: 1))
                 }
             }
         }
@@ -623,8 +622,8 @@ struct AnimeDetailView: View {
                             .foregroundStyle(Theme.textPrimary)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 7)
-                            .background(Capsule().fill(Theme.surface))
-                            .overlay(Capsule().stroke(Theme.stroke, lineWidth: 1))
+                            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 4))
+                            .overlay(RoundedRectangle(cornerRadius: 4).stroke(Theme.stroke, lineWidth: 1))
                         }
                         .buttonStyle(.plain)
                         .disabled(param == nil)
@@ -752,11 +751,11 @@ struct AnimeDetailView: View {
                     }
                     .frame(height: 46)
                     .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        RoundedRectangle(cornerRadius: 4)
                             .fill(isLastWatched ? Theme.brand.opacity(0.18) : Theme.surfaceElevated.opacity(0.85))
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        RoundedRectangle(cornerRadius: 4)
                             .stroke(isLastWatched ? Theme.brand.opacity(0.75) : Color.white.opacity(0.08), lineWidth: 1)
                     )
                 }
@@ -827,9 +826,14 @@ struct AnimeDetailView: View {
     }
 
     private func sectionTitle(_ title: String) -> some View {
-        Text(title)
-            .font(.app(17, weight: .bold))
-            .foregroundStyle(Theme.textPrimary)
+        VStack(spacing: 7) {
+            Text(title.uppercased())
+                .font(.app(13, weight: .semibold))
+                .tracking(0.35)
+                .foregroundStyle(Theme.textPrimary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Rectangle().fill(Theme.brand).frame(height: 2)
+        }
     }
 }
 

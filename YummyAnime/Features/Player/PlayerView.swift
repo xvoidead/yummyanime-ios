@@ -327,7 +327,7 @@ struct PlayerView: View {
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(Theme.textPrimary)
                             .frame(width: 34, height: 34)
-                            .background(.ultraThinMaterial, in: Circle())
+                            .background(Theme.surfaceRaised, in: Circle())
                     }
                     .buttonStyle(.plain)
 
@@ -338,7 +338,7 @@ struct PlayerView: View {
                             .font(.system(size: 12, weight: .bold))
                             .foregroundStyle(Theme.textPrimary)
                             .frame(width: 34, height: 34)
-                            .background(.ultraThinMaterial, in: Circle())
+                            .background(Theme.surfaceRaised, in: Circle())
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Свернуть в мини-плеер")
@@ -385,7 +385,7 @@ struct PlayerView: View {
                         .font(.system(size: 11, weight: .bold))
                         .foregroundStyle(Theme.textPrimary)
                         .frame(width: 36, height: 28)
-                        .background(.ultraThinMaterial, in: Capsule())
+                        .background(Theme.surfaceRaised, in: Capsule())
                         .overlay(Capsule().stroke(Color.white.opacity(0.14), lineWidth: 1))
                 }
                 .buttonStyle(.plain)
@@ -462,7 +462,7 @@ struct PlayerView: View {
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
                 .frame(width: 36, height: 36)
-                .background(.ultraThinMaterial, in: Circle())
+                .background(Theme.surfaceRaised, in: Circle())
                 .overlay(Circle().stroke(Color.white.opacity(0.12), lineWidth: 1))
         }
     }
@@ -510,7 +510,7 @@ struct PlayerView: View {
             .frame(minWidth: 36, minHeight: 36)
             .background(
                 Capsule()
-                    .fill(sleepMode == .off ? AnyShapeStyle(Material.ultraThinMaterial) : AnyShapeStyle(Theme.brand.opacity(0.20)))
+                    .fill(sleepMode == .off ? AnyShapeStyle(Theme.surfaceRaised) : AnyShapeStyle(Theme.brand.opacity(0.20)))
             )
             .overlay(
                 Capsule()
@@ -666,7 +666,7 @@ struct PlayerView: View {
             .foregroundStyle(Color.white)
             .padding(.horizontal, 14)
             .frame(height: 34)
-            .background(.ultraThinMaterial, in: Capsule())
+            .background(Theme.surfaceRaised, in: Capsule())
             .background(Capsule().fill(Theme.brand.opacity(0.75)))
             .overlay(Capsule().stroke(Color.white.opacity(0.24), lineWidth: 1))
             .shadow(color: .black.opacity(0.45), radius: 10, y: 4)
@@ -760,7 +760,7 @@ struct PlayerView: View {
             .foregroundStyle(Color.white)
             .padding(.horizontal, 14)
             .frame(height: 34)
-            .background(.ultraThinMaterial, in: Capsule())
+            .background(Theme.surfaceRaised, in: Capsule())
             .background(Capsule().fill(Theme.brand.opacity(0.75)))
             .overlay(Capsule().stroke(Color.white.opacity(0.24), lineWidth: 1))
             .shadow(color: .black.opacity(0.45), radius: 10, y: 4)
@@ -783,7 +783,7 @@ struct PlayerView: View {
                 .foregroundStyle(Color.white)
                 .padding(.horizontal, 14)
                 .frame(height: 34)
-                .background(.ultraThinMaterial, in: Capsule())
+                .background(Theme.surfaceRaised, in: Capsule())
                 .background(Capsule().fill(Theme.brand.opacity(0.82)))
                 .overlay(Capsule().stroke(Color.white.opacity(0.24), lineWidth: 1))
             }
@@ -796,7 +796,7 @@ struct PlayerView: View {
                     .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(Theme.textPrimary)
                     .frame(width: 32, height: 34)
-                    .background(.ultraThinMaterial, in: Circle())
+                    .background(Theme.surfaceRaised, in: Circle())
                     .overlay(Circle().stroke(Color.white.opacity(0.16), lineWidth: 1))
             }
             .buttonStyle(.plain)
@@ -828,9 +828,9 @@ struct PlayerView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 6))
         .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: 6)
                 .stroke(Theme.brand.opacity(0.55), lineWidth: 1)
         )
         .frame(maxWidth: 360)
@@ -888,9 +888,9 @@ struct PlayerView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 6))
         .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
+            RoundedRectangle(cornerRadius: 6)
                 .stroke(Theme.brand.opacity(0.55), lineWidth: 1)
         )
         .frame(maxWidth: 430)
@@ -982,7 +982,7 @@ struct PlayerView: View {
                 }
                 .padding(.horizontal, 10)
                 .frame(height: 32)
-                .background(.ultraThinMaterial, in: Capsule())
+                .background(Theme.surfaceRaised, in: Capsule())
                 .overlay(Capsule().stroke(Color.white.opacity(0.08), lineWidth: 1))
             }
 
@@ -1051,7 +1051,7 @@ struct PlayerView: View {
             .frame(height: 32)
             .background(
                 Capsule()
-                    .fill(accented ? AnyShapeStyle(Theme.brand.opacity(0.18)) : AnyShapeStyle(Material.ultraThinMaterial))
+                    .fill(accented ? AnyShapeStyle(Theme.brand.opacity(0.18)) : AnyShapeStyle(Theme.surfaceRaised))
             )
         }
         .buttonStyle(.plain)

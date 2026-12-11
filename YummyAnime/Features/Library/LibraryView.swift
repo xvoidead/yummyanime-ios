@@ -270,18 +270,8 @@ struct LibraryView: View {
                         .foregroundStyle(account.profile == nil ? Theme.onAccent : Theme.textPrimary)
                         .padding(.horizontal, 14)
                         .frame(height: 36)
-                        .background(
-                            Capsule()
-                                .fill(
-                                    account.profile == nil
-                                        ? Theme.accentGradient
-                                        : LinearGradient(colors: [Theme.surfaceRaised, Theme.surfaceRaised], startPoint: .top, endPoint: .bottom)
-                                )
-                        )
-                        .overlay(
-                            Capsule()
-                                .stroke(account.profile == nil ? Color.clear : Theme.strokeStrong, lineWidth: 1)
-                        )
+                        .background(account.profile == nil ? Theme.brand : Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 4))
+                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(account.profile == nil ? Color.clear : Theme.strokeStrong, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
                 }
@@ -298,32 +288,18 @@ struct LibraryView: View {
             }
             .padding(.vertical, 10)
             .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 4)
                     .fill(Color.black.opacity(0.32))
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                RoundedRectangle(cornerRadius: 4)
                     .stroke(Theme.stroke, lineWidth: 1)
             )
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(
-            ZStack {
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(Theme.surface)
-                LinearGradient(
-                    colors: [Theme.brand.opacity(0.14), Color.clear],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-            }
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .stroke(Theme.strokeStrong, lineWidth: 1)
-        )
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: 5))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.brand).frame(height: 2) }
     }
 
     private var dividerLine: some View {

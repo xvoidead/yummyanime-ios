@@ -98,9 +98,9 @@ struct DubbingAndPlayerPicker: View {
             }
             .padding(.horizontal, 12)
             .frame(height: 38)
-            .background(.ultraThinMaterial, in: Capsule())
+            .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 4))
             .overlay(
-                Capsule()
+                RoundedRectangle(cornerRadius: 4)
                     .stroke(Color.white.opacity(0.14), lineWidth: 1)
             )
         }
@@ -156,11 +156,11 @@ struct DubbingAndPlayerPicker: View {
         .padding(.horizontal, 13)
         .frame(height: 38)
         .background(
-            Capsule()
-                .fill(isSelected ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(Material.ultraThinMaterial))
+            RoundedRectangle(cornerRadius: 4)
+                .fill(isSelected ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(Theme.surfaceRaised))
         )
         .overlay(
-            Capsule()
+            RoundedRectangle(cornerRadius: 4)
                 .stroke(
                     isSelected ? Color.white.opacity(0.28) : (isPinned ? Theme.gold.opacity(0.55) : Color.white.opacity(0.10)),
                     lineWidth: 1
@@ -234,9 +234,9 @@ struct DubbingAndPlayerPicker: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .background(.ultraThinMaterial, in: Capsule())
+        .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 4))
         .overlay(
-            Capsule()
+            RoundedRectangle(cornerRadius: 4)
                 .stroke(Color.white.opacity(0.10), lineWidth: 1)
         )
         .padding(.horizontal, horizontalPadding)

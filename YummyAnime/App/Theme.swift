@@ -28,7 +28,7 @@ enum Theme {
     static let strokeStrong = Color.white.opacity(0.12)
 
     static let cornerRadius: CGFloat = 6
-    static let cardRadius: CGFloat = 6
+    static let cardRadius: CGFloat = 5
     static let posterRadius: CGFloat = 4
     static let contentPadding: CGFloat = 16
     static let tabBarClearance: CGFloat = 104
@@ -79,7 +79,7 @@ extension Font {
         weight: Font.Weight = .regular,
         relativeTo style: Font.TextStyle = .body
     ) -> Font {
-        .system(size: size, weight: weight, design: .default)
+        .custom(fontName(for: weight), size: size, relativeTo: style)
     }
 
     /// Фиксированный размер — для иконок и декоративных подписей.
@@ -89,6 +89,8 @@ extension Font {
 
     static func fontName(for weight: Font.Weight) -> String {
         switch weight {
+        case .medium:
+            return "OpenSans-SemiBold"
         case .semibold:
             return "OpenSans-SemiBold"
         case .bold:
@@ -104,7 +106,16 @@ extension Font {
 extension UIFont {
     /// Нативная системная гарнитура для UIKit-настроек.
     static func app(_ size: CGFloat, weight: UIFont.Weight = .regular) -> UIFont {
-        .systemFont(ofSize: size, weight: weight)
+        let name: String
+        if weight.rawValue >= UIFont.Weight.bold.rawValue {
+            name = "OpenSans-Bold"
+        } else if weight.rawValue >= UIFont.Weight.semibold.rawValue {
+            name = "OpenSans-SemiBold"
+        } else {
+            name = "OpenSans-Regular"
+        }
+        let base = UIFont(name: name, size: size) ?? .systemFont(ofSize: size, weight: weight)
+        return UIFontMetrics.default.scaledFont(for: base)
     }
 }
 
@@ -114,14 +125,8 @@ extension View {
     }
 
     func surfaceCard(cornerRadius: CGFloat = Theme.cardRadius) -> some View {
-        background(
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .fill(Theme.surface)
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                .stroke(Theme.stroke, lineWidth: 1)
-        )
+        background(Theme.surface, in: RoundedRectangle(cornerRadius: cornerRadius))
+        .overlay(RoundedRectangle(cornerRadius: cornerRadius).stroke(Theme.stroke, lineWidth: 1))
     }
 
     func glassCard(cornerRadius: CGFloat = Theme.cardRadius) -> some View {
