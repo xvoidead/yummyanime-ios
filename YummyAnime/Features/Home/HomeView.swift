@@ -6,6 +6,7 @@ struct HomeView: View {
     @EnvironmentObject private var account: AccountStore
     @EnvironmentObject private var navigation: AppNavigation
     @StateObject private var viewModel = HomeViewModel()
+    @StateObject private var scheduleViewModel = ScheduleViewModel()
 
     let onAccountTap: () -> Void
     let onSearchTap: () -> Void
@@ -13,7 +14,7 @@ struct HomeView: View {
     var body: some View {
         NavigationStack(path: $navigation.homePath) {
             ScrollView {
-                LazyVStack(alignment: .leading, spacing: 26) {
+                LazyVStack(alignment: .leading, spacing: 18) {
                         if viewModel.isLoading && viewModel.trending.isEmpty {
                             HomeSkeleton()
                         } else if let message = viewModel.errorMessage, viewModel.trending.isEmpty {
@@ -50,24 +51,28 @@ struct HomeView: View {
                                 }
                             }
 
+                            if !scheduleViewModel.itemsForSelectedDate.isEmpty {
+                                upcomingEpisodesSection
+                            }
+
                             if !viewModel.favoriteGenres.isEmpty && (!viewModel.genreRecommendations.isEmpty || viewModel.isLoadingRecommendations) {
                                 personalGenreSection
                             }
 
-                            if viewModel.trending.count > 1 {
+                            if viewModel.trending.count > 12 {
                                 AnimeHorizontalRow(
-                                    title: "Ещё популярное",
-                                    subtitle: "Тайтлы с высокими оценками",
+                                    title: "Ещё из сезона",
+                                    subtitle: nil,
                                     actionTitle: "Каталог",
                                     action: { navigation.selectedTab = 1 },
-                                    anime: Array(viewModel.trending.dropFirst())
+                                    anime: Array(viewModel.trending.dropFirst(12))
                                 )
                             }
 
                             if !viewModel.ongoing.isEmpty {
                                 OngoingWideRow(
                                     title: "Сейчас выходят",
-                                    subtitle: "Свежие онгоинги",
+                                    subtitle: nil,
                                     actionTitle: "График",
                                     action: { navigation.selectedTab = 2 },
                                     anime: viewModel.ongoing
@@ -76,8 +81,8 @@ struct HomeView: View {
 
                             if !viewModel.fresh.isEmpty {
                                 AnimeHorizontalRow(
-                                    title: "Новинки \(Calendar.current.component(.year, from: Date()))",
-                                    subtitle: "Свежие релизы",
+                                    title: "Последние добавления",
+                                    subtitle: nil,
                                     anime: viewModel.fresh
                                 )
                             }
@@ -106,20 +111,22 @@ struct HomeView: View {
             }
             .refreshable {
                 async let main: Void = viewModel.refresh()
+                async let schedule: Void = scheduleViewModel.refresh()
                 async let personal: Void = viewModel.loadPersonalRecommendations(
                     library: library,
                     userID: account.profile?.id,
                     force: true
                 )
-                _ = await (main, personal)
+                _ = await (main, schedule, personal)
             }
             .task {
                 async let main: Void = viewModel.loadIfNeeded()
+                async let schedule: Void = scheduleViewModel.loadIfNeeded()
                 async let personal: Void = viewModel.loadPersonalRecommendations(
                     library: library,
                     userID: account.profile?.id
                 )
-                _ = await (main, personal)
+                _ = await (main, schedule, personal)
             }
             .onChange(of: account.profile?.id) { _, newID in
                 Task {
@@ -193,19 +200,9 @@ struct HomeView: View {
                                                 .fill(isSelected ? Color.white.opacity(0.20) : Color.white.opacity(0.08))
                                         )
                                 }
-                                .padding(.horizontal, 12)
-                                .frame(height: 32)
-                                .background(
-                                    Capsule()
-                                        .fill(isSelected ? AnyShapeStyle(Theme.brand) : AnyShapeStyle(Material.ultraThinMaterial))
-                                )
-                                .overlay(
-                                    Capsule()
-                                        .stroke(
-                                            isSelected ? Color.white.opacity(0.25) : Color.white.opacity(0.10),
-                                            lineWidth: 1
-                                        )
-                                )
+                                                .padding(.horizontal, 9)
+                                                .frame(height: 30)
+                                                .background(isSelected ? Theme.brand : Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 4))
                             }
                             .buttonStyle(.plain)
                         }
@@ -250,28 +247,78 @@ struct HomeView: View {
     }
 
     private var heroItems: [Anime] {
-        if let top = viewModel.trending.first { return [top] }
-        if let featured = viewModel.featured { return [featured] }
-        return []
+        Array(viewModel.trending.prefix(12))
     }
 
     private var heroCarousel: some View {
-        Group {
-            if let item = heroItems.first {
-                NavigationLink(value: AppRoute.anime(item)) {
-                    FeaturedCard(
-                        anime: item,
-                        listKind: library.listKind(for: item.id)
-                    )
-                    .padding(.horizontal, Theme.contentPadding)
+        VStack(spacing: 0) {
+            SectionHeader(
+                title: viewModel.seasonTitle,
+                actionTitle: "Все",
+                action: { navigation.selectedTab = 1 }
+            )
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(alignment: .top, spacing: 8) {
+                    ForEach(heroItems) { item in
+                        NavigationLink(value: AppRoute.anime(item)) {
+                            AnimePosterCard(
+                                anime: item,
+                                width: 132,
+                                listKind: library.listKind(for: item.id),
+                                isFavorite: library.isFavorite(item.id)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .contextMenu { AnimeLibraryContextMenu(anime: item) }
+                    }
                 }
-                .buttonStyle(.plain)
-                .contextMenu {
-                    AnimeLibraryContextMenu(anime: item)
+                .padding(.horizontal, Theme.contentPadding)
+            }
+        }
+        .padding(.top, 6)
+    }
+
+    private var upcomingEpisodesSection: some View {
+        VStack(spacing: 0) {
+            SectionHeader(
+                title: "Ближайшие серии",
+                actionTitle: "Расписание",
+                action: { navigation.selectedTab = 2 }
+            )
+
+            LazyVStack(spacing: 1) {
+                ForEach(Array(scheduleViewModel.itemsForSelectedDate.prefix(4))) { item in
+                    NavigationLink(value: AppRoute.animeID(id: item.animeID, title: item.title)) {
+                        HStack(spacing: 10) {
+                            RemoteImage(url: item.poster?.thumbnailURL)
+                                .frame(width: 38, height: 52)
+                                .clipped()
+
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(item.title)
+                                    .font(.app(13, weight: .semibold))
+                                    .foregroundStyle(Theme.textPrimary)
+                                    .lineLimit(1)
+                                Text(item.upcomingEpisodeText ?? "Новый эпизод")
+                                    .font(.app(11, weight: .regular))
+                                    .foregroundStyle(Theme.textSecondary)
+                            }
+
+                            Spacer(minLength: 4)
+                            Text(item.airTimeText ?? "")
+                                .font(.app(12, weight: .semibold))
+                                .monospacedDigit()
+                                .foregroundStyle(Theme.textPrimary)
+                        }
+                        .padding(.horizontal, Theme.contentPadding)
+                        .padding(.vertical, 7)
+                        .background(Theme.surface)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
         }
-        .padding(.top, 8)
     }
 }
 
@@ -358,30 +405,23 @@ private struct OngoingWideRow: View {
 
 private struct HomeSkeleton: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 26) {
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(Theme.surface)
-                .frame(height: 430)
-                .padding(.horizontal, Theme.contentPadding)
-                .padding(.top, 10)
+        VStack(alignment: .leading, spacing: 18) {
+            SectionHeader(title: "Загружаем сезон", actionTitle: nil)
 
-            ForEach(0..<2, id: \.self) { _ in
-                VStack(alignment: .leading, spacing: 12) {
-                    RoundedRectangle(cornerRadius: 6, style: .continuous)
-                        .fill(Theme.surface)
-                        .frame(width: 150, height: 20)
-                        .padding(.horizontal, Theme.contentPadding)
-
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 11) {
-                            ForEach(0..<4, id: \.self) { _ in
-                                PosterSkeleton()
-                                    .frame(width: 128)
-                            }
-                        }
-                        .padding(.horizontal, Theme.contentPadding)
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(0..<5, id: \.self) { _ in
+                        PosterSkeleton().frame(width: 132)
                     }
                 }
+                .padding(.horizontal, Theme.contentPadding)
+            }
+
+            ForEach(0..<2, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: Theme.cardRadius)
+                    .fill(Theme.surface)
+                    .frame(height: 70)
+                    .padding(.horizontal, Theme.contentPadding)
             }
         }
     }

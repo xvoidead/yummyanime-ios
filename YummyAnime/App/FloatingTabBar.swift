@@ -2,7 +2,6 @@ import SwiftUI
 
 struct FloatingTabBar: View {
     @EnvironmentObject private var navigation: AppNavigation
-    @Namespace private var activeNamespace
 
     private struct TabItem: Identifiable {
         let id: Int
@@ -24,45 +23,29 @@ struct FloatingTabBar: View {
 
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
-                    withAnimation(.spring(response: 0.32, dampingFraction: 0.8)) {
-                        navigation.selectTab(item.id)
-                    }
+                    navigation.selectTab(item.id)
                 } label: {
                     VStack(spacing: 3) {
                         Image(systemName: item.icon)
-                            .font(.system(size: 17, weight: isSelected ? .bold : .medium))
-                            .symbolEffect(.bounce, value: isSelected)
+                            .font(.system(size: 18, weight: isSelected ? .semibold : .regular))
 
                         Text(item.title)
-                            .font(.app(9.5, weight: isSelected ? .bold : .semibold))
+                            .font(.app(10, weight: isSelected ? .semibold : .regular))
                             .lineLimit(1)
                     }
                     .foregroundStyle(isSelected ? Theme.brand : Theme.textSecondary)
                     .frame(maxWidth: .infinity)
-                    .frame(height: 56)
-                    .background {
-                        if isSelected {
-                            Capsule()
-                                .fill(Theme.brand.opacity(0.16))
-                                .overlay(
-                                    Capsule()
-                                        .stroke(Theme.brand.opacity(0.32), lineWidth: 1)
-                                )
-                                .matchedGeometryEffect(id: "activeTabPill", in: activeNamespace)
-                        }
-                    }
-                    .contentShape(Capsule())
+                    .frame(height: 54)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(item.title)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
-        .padding(5)
-        .background(Theme.surface.opacity(0.98), in: Capsule())
-        .overlay(Capsule().stroke(Theme.strokeStrong, lineWidth: 1))
-        .shadow(color: Color.black.opacity(0.38), radius: 18, y: 6)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 6)
+        .padding(.horizontal, 8)
+        .padding(.top, 1)
+        .background(Theme.surface.ignoresSafeArea(edges: .bottom))
+        .overlay(alignment: .top) { Rectangle().fill(Theme.strokeStrong).frame(height: 1) }
     }
 }

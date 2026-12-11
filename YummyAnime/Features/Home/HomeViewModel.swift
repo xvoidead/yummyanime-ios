@@ -23,6 +23,20 @@ final class HomeViewModel: ObservableObject {
         Calendar.current.component(.year, from: Date())
     }
 
+    private var currentSeason: Int {
+        switch Calendar.current.component(.month, from: Date()) {
+        case 1...3: return 1
+        case 4...6: return 2
+        case 7...9: return 3
+        default: return 4
+        }
+    }
+
+    var seasonTitle: String {
+        let names = [1: "Зимнего", 2: "Весеннего", 3: "Летнего", 4: "Осеннего"]
+        return "Аниме \(names[currentSeason] ?? "текущего") сезона"
+    }
+
     func loadIfNeeded() async {
         guard !didLoad else { return }
         didLoad = true
@@ -37,7 +51,10 @@ final class HomeViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
 
-        async let topResult = fetch(AnimeQuery(sort: .rating, limit: 20))
+        async let seasonalResult = fetch(
+            AnimeQuery(season: currentSeason, fromYear: currentYear, sort: .rating, limit: 24)
+        )
+        async let topResult = fetch(AnimeQuery(sort: .rating, limit: 24))
         async let ongoingResult = fetch(AnimeQuery(statuses: ["ongoing"], sort: .views, limit: 20))
         async let freshResult = fetch(
             AnimeQuery(
@@ -48,13 +65,19 @@ final class HomeViewModel: ObservableObject {
             )
         )
 
-        let (top, ongoingItems, freshItems) = await (topResult, ongoingResult, freshResult)
+        let (seasonal, top, ongoingItems, freshItems) = await (seasonalResult, topResult, ongoingResult, freshResult)
 
         var failures: [Error] = []
 
         switch top {
         case .success(let items):
-            trending = items.filter(\.isSafeForTeen)
+            let safeTop = items.filter(\.isSafeForTeen)
+            if case .success(let seasonalItems) = seasonal {
+                let safeSeason = seasonalItems.filter(\.isSafeForTeen)
+                trending = safeSeason.isEmpty ? safeTop : safeSeason
+            } else {
+                trending = safeTop
+            }
         case .failure(let error):
             failures.append(error)
         }

@@ -2,19 +2,19 @@
 
 ## Product goal
 
-Make the YummyAnime catalog feel like a polished, native companion to yummyani.me. Real anime artwork carries the visual identity; navigation and metadata stay calm and readable.
+Make the YummyAnime catalog feel like a polished, native companion to yummyani.me. Follow the site's restrained charcoal panels, coral separators, compact navigation, and poster shelves. Real anime artwork carries the visual identity.
 
 ## Visual system
 
-- Use a deep black canvas with layered charcoal surfaces and the site's coral red for primary actions and selected states.
-- Use the bundled Open Sans family consistently. Reserve the heaviest weights for screen titles and featured anime names.
+- Use a charcoal canvas (#262626), flat gray section surfaces, and the site's coral red (#FF6666) for separators and selected states.
+- Use the native iOS system font. Keep titles compact and readable instead of relying on oversized rounded display text.
 - Keep posters in a consistent portrait crop. Use wide artwork only for a featured title or an ongoing release shelf.
 - Use short, clear metadata chips for rating, year, format, and episode count. Never show a rating unless the API provides one.
-- Keep borders subtle and shadows restrained. Avoid ambient color glow and glass effects behind ordinary content.
+- Use near-square corners, thin borders, and no ambient glow or glass effects on ordinary content.
 
 ## Screen hierarchy
 
-- Home: fixed brand header and search, a compact poster-led featured card, continue watching when available, then compact discovery shelves.
+- Home: fixed brand header and search, current-season poster shelf, continue watching with progress when available, upcoming episodes, and compact release rows.
 - Catalog: keep search and filters easy to reach; switch between grid and list; preserve query, filters, and recent searches across loading and errors.
 - Schedule: make the date selector and release time clear. Schedule entries have no age value, so fetch full metadata before showing episodes or playback.
 - Details: use a clear poster and metadata panel, show synopsis and facts before episode selection, group sources by dubbing, and keep secondary players easy to compare.
@@ -28,6 +28,7 @@ Make the YummyAnime catalog feel like a polished, native companion to yummyani.m
 - Respect Dynamic Type, safe areas, Reduce Motion, and VoiceOver. Titles may wrap instead of truncating when they identify a screen or action.
 - Provide distinct loading, empty, offline, and retry states. Do not replace live failures with sample content.
 - Keep every episode/source action independent; do not nest interactive buttons.
+- Prefer compact site-like section bars, horizontal poster shelves, and information rows over large hero cards or decorative gradients.
 
 ## Content safety
 

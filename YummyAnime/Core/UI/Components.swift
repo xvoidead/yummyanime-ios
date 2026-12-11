@@ -9,38 +9,42 @@ struct SectionHeader: View {
     var action: (() -> Void)? = nil
 
     var body: some View {
-        HStack(alignment: .center, spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                    .font(.app(18, weight: .bold))
-                    .foregroundStyle(Theme.textPrimary)
+        VStack(spacing: 7) {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title.uppercased())
+                        .font(.app(13, weight: .semibold))
+                        .tracking(0.35)
+                        .foregroundStyle(Theme.textPrimary)
 
-                if let subtitle {
-                    Text(subtitle)
-                        .font(.app(12, weight: .regular))
-                        .foregroundStyle(Theme.textTertiary)
-                }
-            }
-
-            Spacer(minLength: 8)
-
-            if let actionTitle, let action {
-                Button(action: action) {
-                    HStack(spacing: 4) {
-                        Text(actionTitle)
-                            .font(.app(12, weight: .semibold))
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 10, weight: .bold))
+                    if let subtitle {
+                        Text(subtitle)
+                            .font(.app(11, weight: .regular))
+                            .foregroundStyle(Theme.textTertiary)
                     }
-                    .foregroundStyle(Theme.brand)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(Capsule().fill(Theme.brand.opacity(0.12)))
                 }
-                .buttonStyle(.plain)
+
+                Spacer(minLength: 8)
+
+                if let actionTitle, let action {
+                    Button(action: action) {
+                        HStack(spacing: 4) {
+                            Text(actionTitle)
+                                .font(.app(11, weight: .medium))
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 9, weight: .bold))
+                        }
+                        .foregroundStyle(Theme.textSecondary)
+                    }
+                    .buttonStyle(.plain)
+                }
             }
+            Rectangle().fill(Theme.brand).frame(height: 2)
         }
         .padding(.horizontal, Theme.contentPadding)
+        .padding(.top, 8)
+        .padding(.bottom, 2)
+        .background(Theme.surface)
     }
 }
 
@@ -50,27 +54,28 @@ struct SiteSectionBar: View {
     var action: (() -> Void)? = nil
 
     var body: some View {
-        HStack(spacing: 8) {
-            Capsule()
-                .fill(Theme.brand)
-                .frame(width: 4, height: 16)
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Text(title.uppercased())
+                    .font(.app(13, weight: .semibold))
+                    .tracking(0.4)
+                    .foregroundStyle(Theme.textPrimary)
+                    .lineLimit(1)
 
-            Text(title)
-                .font(.app(15, weight: .bold))
-                .foregroundStyle(Theme.textPrimary)
-                .lineLimit(1)
+                Spacer(minLength: 8)
 
-            Spacer(minLength: 8)
-
-            if let actionTitle, let action {
-                Button(action: action) {
-                    Text(actionTitle)
-                        .font(.app(12, weight: .semibold))
-                        .foregroundStyle(Theme.brand)
+                if let actionTitle, let action {
+                    Button(actionTitle, action: action)
+                        .font(.app(11, weight: .medium))
+                        .foregroundStyle(Theme.textSecondary)
+                        .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
             }
+            Rectangle().fill(Theme.brand).frame(height: 2)
         }
+        .padding(.horizontal, Theme.contentPadding)
+        .padding(.vertical, 8)
+        .background(Theme.surface)
     }
 }
 
@@ -91,10 +96,7 @@ struct RatingBadge: View {
         }
         .padding(.horizontal, compact ? 6 : 8)
         .padding(.vertical, compact ? 3 : 4)
-        .background(
-            Capsule()
-                .fill(Theme.ratingGradient)
-        )
+        .background((Double(value.replacingOccurrences(of: ",", with: ".")) ?? 0) >= 7 ? Theme.success : Theme.gold, in: RoundedRectangle(cornerRadius: 4))
     }
 }
 
@@ -116,14 +118,7 @@ struct MetaChip: View {
         .foregroundStyle(tint)
         .padding(.horizontal, 9)
         .padding(.vertical, 5)
-        .background(
-            Capsule()
-                .fill(Theme.surfaceRaised)
-        )
-        .overlay(
-            Capsule()
-                .stroke(Theme.stroke, lineWidth: 1)
-        )
+        .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 4))
     }
 }
 
@@ -148,17 +143,10 @@ struct FilterChip: View {
             .foregroundStyle(isSelected ? Color.white : Theme.textSecondary)
             .padding(.horizontal, 13)
             .padding(.vertical, 8)
-            .background(
-                Capsule()
-                    .fill(isSelected ? tone : Theme.surfaceRaised)
-            )
-            .overlay(
-                Capsule()
-                    .stroke(isSelected ? Color.clear : Theme.stroke, lineWidth: 1)
-            )
+            .background(isSelected ? tone : Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 5))
+            .overlay(RoundedRectangle(cornerRadius: 5).stroke(isSelected ? Color.clear : Theme.stroke, lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .shadow(color: isSelected ? tone.opacity(0.28) : Color.clear, radius: 8, y: 3)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
@@ -219,29 +207,42 @@ struct AnimePosterCard: View {
     var isFavorite = false
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            PosterArtwork(
-                anime: anime,
-                listKind: listKind,
-                isFavorite: isFavorite
-            )
+        PosterArtwork(
+            anime: anime,
+            showRating: false,
+            listKind: listKind,
+            isFavorite: isFavorite
+        )
+        .overlay(alignment: .bottomLeading) {
+            VStack(alignment: .leading, spacing: 4) {
+                if let rating = anime.ratingText {
+                    RatingBadge(value: rating, compact: true)
+                }
 
-            VStack(alignment: .leading, spacing: 2) {
                 Text(anime.title)
-                    .font(.app(13, weight: .bold))
-                    .foregroundStyle(Theme.textPrimary)
-                    .lineLimit2Fixed()
+                    .font(.app(11, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 if !anime.listSubtitle.isEmpty {
                     Text(anime.listSubtitle)
-                    .font(.app(11, weight: .medium))
-                        .foregroundStyle(Theme.textTertiary)
+                        .font(.app(9, weight: .regular))
+                        .foregroundStyle(Color.white.opacity(0.82))
                         .lineLimit(1)
                 }
             }
+            .padding(7)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                LinearGradient(
+                    colors: [.clear, Color.black.opacity(0.88)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
         }
-        .frame(width: width, alignment: .leading)
+        .frame(width: width)
         .contentShape(Rectangle())
     }
 }
@@ -408,85 +409,59 @@ struct FeaturedCard: View {
     }
 }
 
-/// Широкая карточка Apple TV+ для онгоингов на Главной.
+/// Компактная строка релиза в духе списка последних обновлений на сайте.
 struct CinemaWideCard: View {
     let anime: Anime
     var listKind: AnimeListKind? = nil
     var isFavorite = false
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            RemoteImage(url: anime.poster?.largeURL ?? anime.poster?.cardURL)
-                .frame(width: 236, height: 142)
-                .blur(radius: 16)
-                .scaleEffect(1.2)
-                .overlay(Color.black.opacity(0.45))
+        HStack(spacing: 9) {
+            RemoteImage(url: anime.poster?.cardURL)
+                .frame(width: 43, height: 60)
+                .clipShape(RoundedRectangle(cornerRadius: Theme.posterRadius, style: .continuous))
 
-            LinearGradient(
-                colors: [Color.clear, Color.black.opacity(0.85)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
+            VStack(alignment: .leading, spacing: 3) {
+                Text(anime.title)
+                    .font(.app(12, weight: .semibold))
+                    .foregroundStyle(Theme.textPrimary)
+                    .lineLimit(1)
 
-            HStack(alignment: .bottom, spacing: 11) {
-                RemoteImage(url: anime.poster?.cardURL)
-                    .frame(width: 68, height: 98)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 8, style: .continuous)
-                            .stroke(Color.white.opacity(0.18), lineWidth: 1)
-                    )
-                    .shadow(color: .black.opacity(0.4), radius: 8, y: 4)
-
-                VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 5) {
                     if let episodes = anime.episodesText {
                         Text(episodes)
-                            .font(.app(10.5, weight: .bold))
-                            .foregroundStyle(Theme.brand)
-                            .lineLimit(1)
                     }
-
-                    Text(anime.title)
-                        .font(.app(13, weight: .bold))
-                        .foregroundStyle(Color.white)
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
-
-                    HStack(spacing: 6) {
-                        if let rating = anime.ratingText {
-                            HStack(spacing: 3) {
-                                Image(systemName: "star.fill")
-                                    .font(.system(size: 9))
-                                    .foregroundStyle(Theme.gold)
-                                Text(rating)
-                                    .font(.app(10.5, weight: .bold))
-                                    .foregroundStyle(Color.white.opacity(0.9))
-                            }
-                        }
-
-                        if let listKind {
-                            Image(systemName: listKind.icon)
-                                .font(.system(size: 10))
-                                .foregroundStyle(Theme.brand)
-                        }
-
+                    if let rating = anime.ratingText {
+                        if anime.episodesText != nil { Text("·") }
+                        Image(systemName: "star.fill")
+                            .font(.system(size: 9, weight: .semibold))
+                            .foregroundStyle(Theme.gold)
+                        Text(rating)
+                    }
+                    if listKind != nil || isFavorite {
+                        if anime.episodesText != nil || anime.ratingText != nil { Text("·") }
                         if isFavorite {
                             Image(systemName: "heart.fill")
-                                .font(.system(size: 10))
                                 .foregroundStyle(Theme.brand)
+                        } else if let listKind {
+                            Image(systemName: listKind.icon)
+                                .foregroundStyle(Theme.textSecondary)
                         }
                     }
                 }
-                Spacer(minLength: 0)
+                .font(.app(10.5, weight: .medium))
+                .foregroundStyle(Theme.textSecondary)
             }
-            .padding(12)
+
+            Spacer(minLength: 4)
+            Image(systemName: "chevron.right")
+                .font(.system(size: 10, weight: .semibold))
+                .foregroundStyle(Theme.textTertiary)
         }
-        .frame(width: 236, height: 142)
-        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .stroke(Theme.strokeStrong, lineWidth: 1)
-        )
+        .padding(.horizontal, 9)
+        .padding(.vertical, 7)
+        .frame(width: 268, alignment: .leading)
+        .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
     }
 }
 
@@ -742,8 +717,8 @@ struct SiteTopBar: View {
                 }
                 .padding(.horizontal, 13)
                 .frame(minHeight: 44)
-                .background(Theme.surfaceRaised, in: Capsule())
-                .overlay(Capsule().stroke(Theme.stroke, lineWidth: 1))
+                .background(Theme.surfaceRaised, in: RoundedRectangle(cornerRadius: 5))
+                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Theme.strokeStrong, lineWidth: 1))
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Поиск в каталоге")
@@ -759,12 +734,12 @@ struct SiteTopBar: View {
         .background(
             ZStack(alignment: .bottom) {
                 Rectangle()
-                    .fill(Theme.background.opacity(0.96))
+                    .fill(Theme.surface)
                     .ignoresSafeArea(edges: .top)
 
                 Rectangle()
-                    .fill(Color.white.opacity(0.06))
-                    .frame(height: 0.5)
+                    .fill(Theme.brand)
+                    .frame(height: 1.5)
             }
         )
     }
@@ -799,7 +774,7 @@ struct SiteTopBar: View {
             .foregroundStyle(.white)
             .padding(.horizontal, 13)
             .frame(minHeight: 44)
-            .background(Capsule().fill(Theme.brand))
+            .background(Theme.brand, in: RoundedRectangle(cornerRadius: 5))
         }
     }
 }

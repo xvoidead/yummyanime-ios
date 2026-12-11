@@ -1,18 +1,17 @@
 import SwiftUI
 import UIKit
 
-/// Современная OLED-палитра: глубокий чёрный фон, мягкие тёмные панели,
-/// деликатные полупрозрачные контуры и фирменный красный yummyani.me (#FF6666).
+/// Палитра опирается на сайт YummyAnime: графитовые панели и коралловый акцент.
 enum Theme {
-    static let background = Color(hex: 0x000000)
-    static let backgroundElevated = Color(hex: 0x0B090B)
-    static let surface = Color(hex: 0x141114)
-    static let surfaceRaised = Color(hex: 0x1D191E)
-    static let surfaceElevated = Color(hex: 0x292329)
+    static let background = Color(hex: 0x262626)
+    static let backgroundElevated = Color(hex: 0x2A2A2A)
+    static let surface = Color(hex: 0x303030)
+    static let surfaceRaised = Color(hex: 0x393939)
+    static let surfaceElevated = Color(hex: 0x222222)
 
     static let textPrimary = Color(hex: 0xF7F5F5)
-    static let textSecondary = Color(hex: 0xC2BBC0)
-    static let textTertiary = Color(hex: 0x918991)
+    static let textSecondary = Color(hex: 0xC4C4C4)
+    static let textTertiary = Color(hex: 0x929292)
 
     /// Фирменный красный сайта: главные кнопки, активные вкладки и акценты.
     static let brand = Color(hex: 0xFF6666)
@@ -28,26 +27,26 @@ enum Theme {
     static let stroke = Color.white.opacity(0.06)
     static let strokeStrong = Color.white.opacity(0.12)
 
-    static let cornerRadius: CGFloat = 18
-    static let cardRadius: CGFloat = 20
-    static let posterRadius: CGFloat = 16
-    static let contentPadding: CGFloat = 22
+    static let cornerRadius: CGFloat = 6
+    static let cardRadius: CGFloat = 6
+    static let posterRadius: CGFloat = 4
+    static let contentPadding: CGFloat = 16
     static let tabBarClearance: CGFloat = 104
 
     static let accentGradient = LinearGradient(
-        colors: [Color(hex: 0xFF7778), Color(hex: 0xF34E5C)],
+        colors: [brand, brand],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
 
     static let ratingGradient = LinearGradient(
-        colors: [gold, goldSecondary],
+        colors: [gold, gold],
         startPoint: .leading,
         endPoint: .trailing
     )
 
     static let backgroundGradient = LinearGradient(
-        colors: [backgroundElevated, background],
+        colors: [background, background],
         startPoint: .top,
         endPoint: .bottom
     )
@@ -74,26 +73,18 @@ extension Color {
 }
 
 extension Font {
-    /// Open Sans из ресурсов приложения. Размеры масштабируются вместе с Dynamic Type.
+    /// Нативная системная гарнитура iOS.
     static func app(
         _ size: CGFloat,
         weight: Font.Weight = .regular,
         relativeTo style: Font.TextStyle = .body
     ) -> Font {
-        let name = fontName(for: weight)
-        guard UIFont(name: name, size: size) != nil else {
-            return .system(size: size, weight: weight)
-        }
-        return .custom(name, size: size, relativeTo: style)
+        .system(size: size, weight: weight, design: .default)
     }
 
     /// Фиксированный размер — для иконок и декоративных подписей.
     static func appFixed(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-        let name = fontName(for: weight)
-        guard UIFont(name: name, size: size) != nil else {
-            return .system(size: size, weight: weight)
-        }
-        return .custom(name, fixedSize: size)
+        .system(size: size, weight: weight, design: .default)
     }
 
     static func fontName(for weight: Font.Weight) -> String {
@@ -111,20 +102,9 @@ extension Font {
 }
 
 extension UIFont {
-    /// Open Sans для UIKit-настроек (навигация, таббар), с системным фолбэком.
+    /// Нативная системная гарнитура для UIKit-настроек.
     static func app(_ size: CGFloat, weight: UIFont.Weight = .regular) -> UIFont {
-        let name: String
-        switch weight {
-        case .semibold:
-            name = "OpenSans-SemiBold"
-        case .bold:
-            name = "OpenSans-Bold"
-        case .heavy, .black:
-            name = "OpenSans-ExtraBold"
-        default:
-            name = "OpenSans-Regular"
-        }
-        return UIFont(name: name, size: size) ?? .systemFont(ofSize: size, weight: weight)
+        .systemFont(ofSize: size, weight: weight)
     }
 }
 
@@ -163,6 +143,6 @@ extension View {
 
     /// Restrained elevation for brand actions.
     func accentGlow(radius: CGFloat = 16, intensity: Double = 0.30) -> some View {
-        shadow(color: Theme.brand.opacity(intensity * 0.16), radius: min(radius, 8), y: 2)
+        self
     }
 }
