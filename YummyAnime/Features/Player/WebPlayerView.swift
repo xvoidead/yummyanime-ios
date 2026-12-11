@@ -303,6 +303,37 @@ struct WebPlayerView: UIViewRepresentable {
             if (window.__yummyAniBridge) { return; }
             window.__yummyAniBridge = true;
 
+            // A viewport meta tag in the wrapper page does not reliably carry
+            // into a provider's cross-origin iframe on iOS. Without one,
+            // WebKit can scale that iframe's fullscreen player down to its
+            // desktop layout viewport. Inject the mobile viewport in every
+            // frame before its content lays out.
+            function installMobileViewport() {
+                var root = document.documentElement;
+                if (!root) {
+                    document.addEventListener('DOMContentLoaded', installMobileViewport, { once: true });
+                    return;
+                }
+
+                var head = document.head;
+                if (!head) {
+                    head = document.createElement('head');
+                    root.insertBefore(head, root.firstChild);
+                }
+
+                var viewport = head.querySelector('meta[name="viewport"]');
+                if (!viewport) {
+                    viewport = document.createElement('meta');
+                    viewport.name = 'viewport';
+                    head.appendChild(viewport);
+                }
+                viewport.setAttribute(
+                    'content',
+                    'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover'
+                );
+            }
+            installMobileViewport();
+
             var resumeAt = \(resumeValue);
             var didSeek = false;
             var lastSent = 0;
