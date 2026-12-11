@@ -602,7 +602,10 @@ struct PlayerView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: isCompactHeight ? .infinity : nil)
-        .frame(maxWidth: isCompactHeight ? .infinity : 430)
+        // Full-screen playback must use the entire available width. A fixed
+        // 430 pt cap letterboxed the web player on landscape devices whose
+        // vertical size class was reported as regular by the presentation.
+        .frame(maxWidth: .infinity)
         .aspectRatio(stageAspectRatio, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: isFullStage ? 0 : 16, style: .continuous))
         .overlay(
