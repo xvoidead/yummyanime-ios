@@ -266,56 +266,6 @@ struct PlayerView: View {
 
             Spacer(minLength: 4)
 
-            if isTheaterMode {
-                Button {
-                    showEpisodeSheet = true
-                } label: {
-                    Image(systemName: "list.bullet.rectangle")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                        .frame(width: 36, height: 36)
-                        .background(.ultraThinMaterial, in: Circle())
-                        .overlay(Circle().stroke(Color.white.opacity(0.12), lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Серии и озвучка")
-            }
-
-            if !alternativeEpisodeVideos.isEmpty {
-                Button {
-                    switchToAlternativePlayer()
-                } label: {
-                    Image(systemName: "arrow.triangle.2.circlepath")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(Theme.textPrimary)
-                        .frame(width: 36, height: 36)
-                        .background(.ultraThinMaterial, in: Circle())
-                        .overlay(Circle().stroke(Color.white.opacity(0.12), lineWidth: 1))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Переключить на другой плеер")
-            }
-
-            Button {
-                isTheaterMode.toggle()
-            } label: {
-                Image(systemName: isTheaterMode ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(isTheaterMode ? Theme.brand : Theme.textPrimary)
-                    .frame(width: 36, height: 36)
-                    .background(.ultraThinMaterial, in: Circle())
-                    .overlay(
-                        Circle().stroke(
-                            isTheaterMode ? Theme.brand.opacity(0.55) : Color.white.opacity(0.12),
-                            lineWidth: 1
-                        )
-                    )
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(isTheaterMode ? "Выйти из режима кинотеатра" : "Режим кинотеатра")
-
-            sleepTimerMenu
-
             moreActionsMenu
         }
         .padding(.horizontal, Theme.contentPadding)
@@ -515,6 +465,36 @@ struct PlayerView: View {
 
     private var moreActionsMenu: some View {
         Menu {
+            Button {
+                isTheaterMode.toggle()
+            } label: {
+                Label(isTheaterMode ? "Обычный режим" : "На весь экран", systemImage: "arrow.up.left.and.arrow.down.right")
+            }
+
+            Button {
+                showEpisodeSheet = true
+            } label: {
+                Label("Серии и озвучка", systemImage: "list.bullet.rectangle")
+            }
+
+            Menu {
+                Button { setSleepMode(.afterEpisode) } label: {
+                    Label("После этой серии", systemImage: "stop.circle")
+                }
+                ForEach([15, 30, 45, 60], id: \.self) { minutes in
+                    Button { setSleepMode(.until(Date().addingTimeInterval(TimeInterval(minutes * 60)))) } label: {
+                        Label("Через \(minutes) мин", systemImage: "timer")
+                    }
+                }
+                if sleepMode != .off {
+                    Button(role: .destructive) { setSleepMode(.off) } label: {
+                        Label("Выключить таймер сна", systemImage: "moon.slash")
+                    }
+                }
+            } label: {
+                Label("Таймер сна", systemImage: "moon")
+            }
+
             if !alternativeEpisodeVideos.isEmpty {
                 Menu {
                     ForEach(alternativeEpisodeVideos) { alt in
@@ -1187,61 +1167,40 @@ struct PlayerView: View {
     }
 
     private var controls: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: 18) {
-                if !groups.isEmpty {
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack {
-                            Text("Озвучка и плеер")
-                                .font(.app(15, weight: .bold))
-                                .foregroundStyle(Theme.textPrimary)
-                            Spacer()
-                        }
-                        .padding(.horizontal, Theme.contentPadding)
+        Button {
+            showEpisodeSheet = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "waveform")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Theme.brand)
+                    .frame(width: 42, height: 42)
+                    .background(Theme.brand.opacity(0.12), in: RoundedRectangle(cornerRadius: 13))
 
-                        DubbingAndPlayerPicker(
-                            groups: groups,
-                            selectedGroup: currentGroup,
-                            currentEpisodeNumber: selectedVideo?.episodeNumber,
-                            onSelectGroup: { select($0) }
-                        )
-                    }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(currentGroup.map { "\($0.cleanDubbing) · \($0.cleanPlayer)" } ?? "Выбрать озвучку")
+                        .font(.app(13, weight: .bold))
+                        .foregroundStyle(Theme.textPrimary)
+                        .lineLimit(1)
+                    Text("Серии и источники · открыть список")
+                        .font(.app(11, weight: .medium))
+                        .foregroundStyle(Theme.textSecondary)
+                        .lineLimit(1)
                 }
 
-                VStack(alignment: .leading, spacing: 10) {
-                    HStack(spacing: 8) {
-                        Text("Серии")
-                            .font(.app(15, weight: .bold))
-                            .foregroundStyle(Theme.textPrimary)
+                Spacer(minLength: 4)
 
-                        if let group = currentGroup {
-                            Text("\(group.episodeCount)")
-                                .font(.app(11.5, weight: .bold))
-                                .foregroundStyle(Theme.brand)
-                                .padding(.horizontal, 8)
-                                .padding(.vertical, 2)
-                                .background(Capsule().fill(Theme.brand.opacity(0.16)))
-                        }
-
-                        Spacer()
-                    }
-
-                    if let group = currentGroup {
-                        episodeGrid(for: group)
-                    } else {
-                        Text("Серии пока не добавлены.")
-                            .font(.app(12.5, weight: .medium))
-                            .foregroundStyle(Theme.textSecondary)
-                    }
-                }
-                .padding(.horizontal, Theme.contentPadding)
-
-                footer
-                    .padding(.horizontal, Theme.contentPadding)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Theme.textTertiary)
             }
-            .padding(.top, 14)
-            .padding(.bottom, 24)
+            .padding(10)
+            .background(Theme.surface, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Theme.strokeStrong, lineWidth: 1))
         }
+        .buttonStyle(.plain)
+        .padding(.horizontal, Theme.contentPadding)
+        .padding(.top, 14)
     }
 
     private var episodeAndDubbingSheet: some View {
