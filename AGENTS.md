@@ -18,7 +18,7 @@ Build a native SwiftUI app for discovering anime and watching available episodes
 
 ## Design and interaction
 
-- Read `DESIGN.md` before changing visual direction. Preserve its cinema-led hierarchy, semantic tokens, and contrast.
+- Read `DESIGN.md` before changing visual direction. Preserve its OLED-black and charcoal surfaces, coral-red actions, poster-led hierarchy, and contrast.
 - Use supplied poster artwork as the primary visual variety; do not invent poster URLs or use decorative imagery as filler.
 - Prefer native controls and navigation. Every icon-only action needs an accessibility label and a comfortably tappable area.
 - Support text wrapping, Dynamic Type, safe areas, loading, empty, offline, and API error states. Preserve search text and navigation state when requests fail.

@@ -1,14 +1,14 @@
-# YummyAnime для iPhone
+# YummyAnime for iOS
 
-Автор приложения: `xvoidead`. Иконка приложения использует официальный знак сайта YummyAnime.
+Unofficial native SwiftUI client for YummyAnime (`yummyani.me`), by **xvoidead**. The app uses the official site mark for its icon and brand assets.
 
-Нативное SwiftUI-приложение для поиска и просмотра доступных серий аниме с YummyAnime (`yummyani.me`). Использует `api.yani.tv` для каталога, поиска, карточки тайтла, расписания и списка видео. Реальные iframe-ссылки открываются в полноэкранном WKWebView-плеере.
+Browse current and popular anime, search and filter the catalog, check the release schedule, save favorites and lists, and continue watching from your saved playback position. The player supports the sources returned by the API, including embedded HTTPS players, episode switching, dubbing selection, picture in picture where available, and a compact mini-player.
 
-Главная показывает популярные тайтлы, каталог ищет на сервере, расписание загружается из API, а избранное хранится локально. В обнаружении и перед показом серий приложение допускает маркировку до PG-13 включительно; тайтлы без рейтинга скрыты из каталога, а расписание перепроверяется по полной карточке перед загрузкой серий.
+Discovery and playback show only anime with a known age rating up to PG-13. Schedule entries and deep links are checked against the full anime record before episodes are loaded. Favorites and playback history from the previous YummyAnime iOS app are migrated on first launch after updating.
 
-## Сборка
+## Build
 
-Для локальной сборки нужны macOS, Xcode 16 или новее и XcodeGen. Из корня репозитория:
+Local builds require macOS, Xcode 16 or newer, and XcodeGen:
 
 ```sh
 brew install xcodegen
@@ -16,17 +16,17 @@ xcodegen generate
 open YummyAnime.xcodeproj
 ```
 
-Выбери симулятор iPhone в Xcode и запусти схему `YummyAnime`.
+Select an iPhone simulator and run the `YummyAnime` scheme. The minimum deployment target is iOS 17.
 
-Если API потребует ключ приложения, укажи `YANI_APPLICATION_TOKEN` в окружении перед сборкой. Клиент передаст значение в `X-Application`; токен не хранится в исходниках.
+If the API requires an application key, set `YANI_APPLICATION_TOKEN` in the build environment. The app sends it in the `X-Application` header; the token is not stored in source files.
 
 ## GitHub Actions
 
-Workflow `.github/workflows/ios.yml` запускается на push, pull request в `main`/`master` и вручную через **Actions → Build iOS → Run workflow**. Он генерирует Xcode-проект, собирает unsigned IPA на macOS и загружает его как артефакт `YummyAnime-unsigned-ipa` на 14 дней. Для передачи ключа API добавь GitHub Actions secret `YANI_APPLICATION_TOKEN`. Для установки IPA понадобится подпись Apple ID через Sideloadly или AltStore.
+`.github/workflows/ios.yml` builds an unsigned IPA on pushes and pull requests to `main` or `master`, and on manual workflow dispatch. The IPA is uploaded as the `YummyAnime-unsigned-ipa` artifact for 14 days. Add `YANI_APPLICATION_TOKEN` as a GitHub Actions secret if the API requires it. To install on a physical iPhone, sign the IPA with your Apple account using a compatible sideloading tool.
 
-## Известные ограничения
+## Credits and scope
 
-- Для старта воспроизведения нужен рабочий сторонний плеер, возвращённый API.
-- Позиция просмотра внутри iframe не доступна приложению; автоматическое продолжение с места остановки пока не реализовано.
-- Синхронизация избранного между устройствами и вход в аккаунт не подключены.
-- Если сервис отклоняет запрос или временно недоступен, приложение показывает понятное состояние повтора, а не демо-каталог.
+- Application author: **xvoidead**.
+- Catalog, metadata, posters, and playback sources are provided by YummyAnime and its API.
+- The app does not include a WidgetKit extension or widget targets.
+- Playback availability depends on the third-party source returned by the service.

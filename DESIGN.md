@@ -1,36 +1,40 @@
 # YummyAnime visual direction
 
-## Product task
+## Product goal
 
-Help someone find a suitable anime, understand what they are opening, choose a dubbing and episode, and start watching with as few uncertain steps as possible.
+Make the YummyAnime catalog feel like a polished, native companion to yummyani.me. Real anime artwork carries the visual identity; navigation and metadata stay calm and readable.
 
-## Direction
+## Visual system
 
-Use a quiet cinema atmosphere: near-black warm surfaces keep attention on real cover art, while one red accent marks primary actions and selected state. The home screen should lead with discovery and a distinct featured title, then move into compact poster shelves. The detail screen should answer “what is this?” before offering episodes. The player should remove app chrome and keep only a clear close action and episode context.
+- Use a deep black canvas with layered charcoal surfaces and the site's coral red for primary actions and selected states.
+- Use the bundled Open Sans family consistently. Reserve the heaviest weights for screen titles and featured anime names.
+- Keep posters in a consistent portrait crop. Use wide artwork only for a featured title or an ongoing release shelf.
+- Use short, clear metadata chips for rating, year, format, and episode count. Never show a rating unless the API provides one.
+- Keep borders subtle and shadows restrained. Avoid ambient color glow and glass effects behind ordinary content.
 
-## Hierarchy and components
+## Screen hierarchy
 
-- Keep the product name and search reachable at the top of discovery.
-- Give featured art room to identify the title, rating, and one action. Avoid repeating generic eyebrow labels above every section.
-- Use consistent portrait poster crops. Titles and ratings remain readable without relying on image overlays alone.
-- Keep catalog search visible, preserve the entered query, and distinguish loading, no results, unavailable service, and populated results.
-- Show schedule entries from the API, with episode and date information when available. Schedule records have no age rating, so fetch and validate full metadata before exposing playable episodes.
-- Group episode choices by dubbing. Keep the player name as secondary information when several sources exist.
-- Use native tab/navigation behavior, accessible action labels, and touch targets around 44 points or larger.
+- Home: fixed brand header and search, one large featured title, continue watching when available, then compact discovery shelves.
+- Catalog: keep search and filters easy to reach; switch between grid and list; preserve query, filters, and recent searches across loading and errors.
+- Schedule: make the date selector and release time clear. Schedule entries have no age value, so fetch full metadata before showing episodes or playback.
+- Details: lead with poster and title, show synopsis and facts before episode selection, group sources by dubbing, and keep secondary players easy to compare.
+- Player: minimize app chrome during playback; keep close, episode context, source selection, and resume controls accessible.
+- Library: distinguish favorites, lists, and continue watching with consistent poster cards and progress indicators.
 
-## Tokens
+## Interaction and accessibility
 
-- Background: `YummyAnimeStyle.background` (near-black).
-- Surfaces: `YummyAnimeStyle.surface` and `YummyAnimeStyle.surfaceRaised`.
-- Primary action and selection: `YummyAnimeStyle.brandRed`.
-- Secondary text: `YummyAnimeStyle.muted`, with sufficient contrast for essential metadata.
-- Rating: `YummyAnimeStyle.lime`, only where an actual rating exists.
-- Use system typography and let Dynamic Type grow text; use rounded system faces only for prominent display titles.
+- Use native SwiftUI navigation, sheets, scroll behavior, and text entry.
+- Give icon-only buttons descriptive accessibility labels and touch areas of at least 44 points.
+- Respect Dynamic Type, safe areas, Reduce Motion, and VoiceOver. Titles may wrap instead of truncating when they identify a screen or action.
+- Provide distinct loading, empty, offline, and retry states. Do not replace live failures with sample content.
+- Keep every episode/source action independent; do not nest interactive buttons.
 
-## Appearance and behavior
+## Content safety
 
-The app remains dark to support the cinema direction, but content and controls must retain readable contrast. Use native scrolling, sheets, navigation, text entry, and buttons. Prefer restrained transitions and honor Reduce Motion. Use real API artwork; keep layouts useful when artwork is absent.
+- Discovery shows records with a known API age rating up to PG-13 (`min_age.value <= 3`).
+- Fetch full anime metadata before opening episodes for schedule entries or deep links. Block details and playback when the rating is unknown or above PG-13.
+- Only load HTTPS player URLs. Treat API content as untrusted input.
 
-## Intentional exception
+## Assets
 
-The player embeds a third-party HTTPS iframe in `WKWebView` because that is the playback URL the API provides. Do not treat arbitrary returned URLs as trusted; validate HTTPS before loading.
+Use the official YummyAnime site icon and logo assets in the repository. Use API poster artwork as the only variable editorial imagery; do not invent poster URLs or add decorative filler.
