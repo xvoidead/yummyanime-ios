@@ -130,6 +130,7 @@ struct PlayerView: View {
                 }
 
                 stage
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .padding(.horizontal, isFullStage ? 0 : 12)
                     .padding(.top, isFullStage ? 0 : 8)
 
@@ -601,6 +602,7 @@ struct PlayerView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: isCompactHeight ? .infinity : nil)
+        .frame(maxWidth: isCompactHeight ? .infinity : 430)
         .aspectRatio(stageAspectRatio, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: isFullStage ? 0 : 16, style: .continuous))
         .overlay(
@@ -1671,6 +1673,7 @@ private struct VideoStage: View {
             }
         }
         .background(Color.black)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -1709,6 +1712,7 @@ struct DirectVideoStage: View {
 
     var body: some View {
         PiPAwarePlayer(player: player)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .onAppear {
                 start()
             }
