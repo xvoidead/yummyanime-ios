@@ -7,6 +7,7 @@ struct YummyAnimeHomeScreen: View {
     let onSelect: (Anime) -> Void
     let onOpenCatalog: () -> Void
     let onRefresh: () async -> Void
+    @State private var isAboutPresented = false
 
     var body: some View {
         ScrollView {
@@ -29,6 +30,15 @@ struct YummyAnimeHomeScreen: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Открыть поиск")
+                    Button { isAboutPresented = true } label: {
+                        Image(systemName: "info.circle")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundStyle(YummyAnimeStyle.muted)
+                            .frame(width: 44, height: 44)
+                            .background(YummyAnimeStyle.surfaceRaised, in: RoundedRectangle(cornerRadius: 14))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("О приложении")
                 }
 
                 if let featured = anime.first {
@@ -90,5 +100,11 @@ struct YummyAnimeHomeScreen: View {
         .refreshable { await onRefresh() }
         .background(YummyAnimeStyle.background.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
+        .sheet(isPresented: $isAboutPresented) {
+            YummyAnimeAboutView()
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
+                .presentationCornerRadius(28)
+        }
     }
 }
