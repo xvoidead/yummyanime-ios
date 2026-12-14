@@ -32,10 +32,12 @@ struct FloatingTabBar: View {
                         Text(item.title)
                             .font(.app(10, weight: isSelected ? .semibold : .regular))
                             .lineLimit(1)
+                            .minimumScaleFactor(0.85)
                     }
                     .foregroundStyle(isSelected ? Theme.brand : Theme.textSecondary)
                     .frame(maxWidth: .infinity)
                     .frame(height: 54)
+                    .background(Theme.brand.opacity(isSelected ? 0.16 : 0), in: Capsule())
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -45,7 +47,6 @@ struct FloatingTabBar: View {
         }
         .padding(.horizontal, 8)
         .padding(.top, 1)
-        .background(Theme.surface.ignoresSafeArea(edges: .bottom))
-        .overlay(alignment: .top) { Rectangle().fill(Theme.strokeStrong).frame(height: 1) }
+        .controlBarSurface(.tabs)
     }
 }

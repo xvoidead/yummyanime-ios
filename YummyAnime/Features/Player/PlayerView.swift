@@ -269,9 +269,11 @@ struct PlayerView: View {
 
             moreActionsMenu
         }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 5)
+        .controlBarSurface(.player)
         .padding(.horizontal, Theme.contentPadding)
-        .padding(.top, 8)
-        .padding(.bottom, 6)
+        .padding(.vertical, 2)
         .simultaneousGesture(collapseGesture)
     }
 
@@ -372,8 +374,7 @@ struct PlayerView: View {
                 }
                 .padding(.horizontal, 10)
                 .padding(.vertical, 8)
-                .background(Color.black.opacity(0.82), in: Capsule())
-                .overlay(Capsule().stroke(Theme.strokeStrong, lineWidth: 1))
+                .controlBarSurface(.player)
                 .transition(.move(edge: .top).combined(with: .opacity))
                 .simultaneousGesture(collapseGesture)
             } else {
@@ -461,10 +462,11 @@ struct PlayerView: View {
             Image(systemName: "ellipsis")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Theme.textPrimary)
-                .frame(width: 36, height: 36)
+                .frame(width: 44, height: 44)
                 .background(Theme.surfaceRaised, in: Circle())
                 .overlay(Circle().stroke(Color.white.opacity(0.12), lineWidth: 1))
         }
+        .accessibilityLabel("Действия плеера")
     }
 
     private var sleepTimerMenu: some View {
