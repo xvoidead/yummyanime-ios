@@ -10,7 +10,7 @@ Make the YummyAnime catalog feel like a polished, native companion to yummyani.m
 - Use the bundled Open Sans family, which matches the site's typography. Keep titles compact and readable instead of relying on oversized rounded display text.
 - Keep posters in a consistent portrait crop. Use wide artwork only for a featured title or an ongoing release shelf.
 - Use short, clear metadata chips for rating, year, format, and episode count. Never show a rating unless the API provides one.
-- Use near-square corners, thin borders, and no ambient glow or glass effects on ordinary content. Use a single dark-tinted Liquid Glass capsule per floating tab bar or player control bar on iOS 26+. Keep the coral selection visible. On earlier systems use a tinted ultra-thin material with a subtle gradient rim. Keep the same capsule geometry with opaque backgrounds when Reduce Transparency is enabled.
+- Use near-square corners, thin borders, and no ambient glow or glass effects on ordinary content. Use a single dark-tinted Liquid Glass capsule per floating tab bar or player control bar on iOS 26+. Keep the coral selection visible. On earlier systems refract the live backdrop at the capsule rim using a Core Animation mesh, falling back to system blur if private APIs are unavailable. Keep 12 points below the tab bar. Keep the same capsule geometry with opaque backgrounds when Reduce Transparency is enabled.
 
 ## Screen hierarchy
 

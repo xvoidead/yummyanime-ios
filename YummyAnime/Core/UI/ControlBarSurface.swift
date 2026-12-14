@@ -18,7 +18,7 @@ private struct ControlBarSurface: ViewModifier {
     func body(content: Content) -> some View {
         surface(content)
             .padding(.horizontal, bar == .tabs ? 10 : 0)
-            .padding(.bottom, bar == .tabs ? 4 : 0)
+            .padding(.bottom, bar == .tabs ? 12 : 0)
     }
 
     @ViewBuilder
@@ -32,22 +32,22 @@ private struct ControlBarSurface: ViewModifier {
             if #available(iOS 26, *) {
                 content.glassEffect(.regular.tint(.black.opacity(bar == .player ? 0.45 : 0.22)), in: Capsule())
             } else {
-                materialSurface(content)
+                refractingSurface(content)
             }
             #else
-            materialSurface(content)
+            refractingSurface(content)
             #endif
         }
     }
 
-    private func materialSurface(_ content: Content) -> some View {
+    private func refractingSurface(_ content: Content) -> some View {
         let rim = LinearGradient(
             colors: [.white.opacity(0.52), .white.opacity(0.08), .white.opacity(0.32)],
             startPoint: .topLeading, endPoint: .bottomTrailing
         )
         return content.background {
-            Capsule()
-                .fill(.ultraThinMaterial)
+            RefractingBackdrop()
+                .clipShape(Capsule())
                 .overlay {
                     Capsule().fill(.black.opacity(bar == .player ? 0.48 : 0.26))
                     Capsule().fill(LinearGradient(

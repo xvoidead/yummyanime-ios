@@ -29,6 +29,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.yummyanime.ios
         PRODUCT_NAME: YummyAnime
+        SWIFT_OBJC_BRIDGING_HEADER: YummyAnime/Core/UI/YACapsuleBackdrop.h
         ENABLE_PREVIEWS: "YES"
     info:
       path: YummyAnime/Resources/Info.plist
